@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { dataService } from '../../lib/service';
 import { useAsync } from '../../lib/useAsync';
 import { useToast, errorMessage } from '../../context/ToastContext';
-import { formatDate, formatTime } from '../../lib/domain';
+import { formatDate, formatMoney, formatTime } from '../../lib/domain';
 import { ConfirmDialog, EmptyState, ErrorBanner, Field, Loading, Modal, PageTitle, Pagination, SearchInput, StatusBadge, TableWrap, Td, Th, usePagination, } from '../../components/ui';
 export default function PatientManagement() {
     const toast = useToast();
@@ -16,6 +16,12 @@ export default function PatientManagement() {
     const [busy, setBusy] = useState(false);
     const history = useAsync(() => viewing
         ? dataService.listAppointments({ patientId: viewing.id })
+        : Promise.resolve([]), [viewing?.id]);
+    const records = useAsync(() => viewing
+        ? dataService.listRecords({ patientId: viewing.id })
+        : Promise.resolve([]), [viewing?.id]);
+    const payments = useAsync(() => viewing
+        ? dataService.listPayments({ patientId: viewing.id })
         : Promise.resolve([]), [viewing?.id]);
     const filtered = useMemo(() => {
         const all = patients ?? [];
@@ -77,7 +83,7 @@ export default function PatientManagement() {
     if (loading)
         return <Loading label="Loading patients…"/>;
     return (<div>
-      <PageTitle title="Patient Management" subtitle="View, edit and activate or deactivate patient accounts. Passwords are never shown."/>
+      <PageTitle title="Patient Management" subtitle="Every registered patient and all their data — appointments, records, and payments. View, edit and activate or deactivate patient accounts. Passwords are never shown."/>
       {error && <ErrorBanner message={error}/>}
 
       <div className="mb-4 max-w-md">
@@ -141,6 +147,32 @@ export default function PatientManagement() {
                       </p>
                     </div>
                     <StatusBadge status={a.status}/>
+                  </li>))}
+              </ul>)}
+
+            <h3 className="mt-6 mb-2 font-semibold text-heading">Medical Records</h3>
+            {records.loading ? (<Loading label="Loading medical records…"/>) : records.error ? (<ErrorBanner message={records.error}/>) : !records.data || records.data.length === 0 ? (<p className="text-sm text-body/75">No medical records for this patient yet.</p>) : (<ul className="divide-y divide-line rounded-xl border border-line">
+                {records.data.map((r) => (<li key={r.recordId} className="px-4 py-3 text-sm">
+                    <p className="font-medium text-heading">{r.diagnosis}</p>
+                    <p className="text-body/75">
+                      {r.doctorName} · {formatDate(r.recordDate)}
+                      {r.prescription ? ` · Prescription: ${r.prescription}` : ''}
+                      {r.notes ? ` · Notes: ${r.notes}` : ''}
+                    </p>
+                  </li>))}
+              </ul>)}
+
+            <h3 className="mt-6 mb-2 font-semibold text-heading">Payments</h3>
+            {payments.loading ? (<Loading label="Loading payments…"/>) : payments.error ? (<ErrorBanner message={payments.error}/>) : !payments.data || payments.data.length === 0 ? (<p className="text-sm text-body/75">No payments for this patient yet.</p>) : (<ul className="divide-y divide-line rounded-xl border border-line">
+                {payments.data.map((pay) => (<li key={pay.paymentId} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+                    <div>
+                      <p className="font-medium text-heading">{formatMoney(pay.amount)} · {pay.doctorName}</p>
+                      <p className="text-body/75">
+                        {formatDate(pay.appointmentDate)}{pay.method ? ` · ${pay.method}` : ''}
+                        {pay.transactionReference ? ` · ${pay.transactionReference}` : ''}
+                      </p>
+                    </div>
+                    <StatusBadge status={pay.status}/>
                   </li>))}
               </ul>)}
           </div>)}
