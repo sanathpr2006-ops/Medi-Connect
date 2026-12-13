@@ -3,11 +3,12 @@ import { ChevronLeft, ChevronRight, Loader2, Search } from 'lucide-react';
 
 /** The user's exact MediConnect logo. Never distorted: object-contain. */
 export function Logo({ className = 'h-12' }) {
+  const width = /(^|\s)w-/.test(className) ? '' : 'w-auto';
   return (
     <img
       src="/mediconnect-logo.jpg"
       alt="MediConnect logo"
-      className={`${className} w-auto object-contain`}
+      className={`${className} ${width} object-contain`}
     />
   );
 }
@@ -80,9 +81,9 @@ export function Field({ label, htmlFor, children, error }) {
   );
 }
 
-export function Loading({ label = 'Loading…' }) {
+export function Loading({ label = 'Loading…', className = 'text-heading' }) {
   return (
-    <div className="flex items-center justify-center gap-2 py-14 text-heading" role="status">
+    <div className={`flex items-center justify-center gap-2 py-14 ${className}`} role="status">
       <Loader2 className="h-6 w-6 animate-spin" aria-hidden />
       <span className="font-medium">{label}</span>
     </div>

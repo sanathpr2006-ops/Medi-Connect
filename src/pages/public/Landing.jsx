@@ -10,9 +10,11 @@ import {
   FileText,
   HeartPulse,
   LayoutDashboard,
+  Lock,
   Mail,
   MapPin,
   Phone,
+  Plus,
   Search,
   ShieldCheck,
   Stethoscope,
@@ -27,23 +29,27 @@ import { Logo } from '../../components/ui';
 const FEATURES = [
   {
     icon: CalendarCheck,
-    title: 'Appointment Booking',
-    text: 'Find a doctor by specialization, choose a date and time slot, and book in a few simple steps. Track whether your appointment is pending, confirmed, completed, or cancelled.',
+    title: 'Appointment Management',
+    text: 'Book and manage your appointments easily — find a doctor by specialization, choose a date and time slot, and track whether your appointment is pending, confirmed, completed, or cancelled.',
+    action: 'Book Appointment',
   },
   {
     icon: ClipboardList,
     title: 'Medical Records',
-    text: 'After a visit, your doctor can add a diagnosis, prescription, and notes. Your records stay organised in one place so you can review them whenever you need.',
+    text: 'Access your medical history securely anytime. After a visit, your doctor can add a diagnosis, prescription, and notes, organised in one place for you to review whenever you need.',
+    action: 'View Records',
   },
   {
     icon: Droplets,
     title: 'Blood Donor Directory',
-    text: 'Search registered blood donors by blood group and city, and register yourself as a donor so people nearby can find help when it matters most.',
+    text: 'Find or become a blood donor to save lives. Search registered donors by blood group and city, and register yourself so people nearby can find help when it matters most.',
+    action: 'Find Donors',
   },
   {
     icon: LayoutDashboard,
     title: 'Personal Dashboards',
     text: 'Patients, doctors, and administrators each get a dashboard built for their role — appointments, records, payments, and system information at a glance.',
+    action: 'Open Dashboard',
   },
 ];
 
@@ -86,41 +92,59 @@ const BOOKING_STEPS = [
   },
 ];
 
+/** Centered glowing cyan section heading, as on the original portal. */
+function SectionHeading({ id, children, sub }) {
+  return (
+    <div className="text-center">
+      <h2 id={id} className="glow-text text-3xl font-bold text-portal-cyan sm:text-[42px] sm:leading-tight">
+        {children}
+      </h2>
+      {sub && <p className="mx-auto mt-3 max-w-2xl text-base text-portal-pale-2">{sub}</p>}
+    </div>
+  );
+}
+
 export default function Landing() {
   const { profile } = useAuth();
   const { data: settings } = useAsync(() => dataService.getSettings(), []);
 
   const getStartedTo = profile ? roleHomePath(profile.role) : '/register';
   const getStartedLabel = profile ? 'Go to Your Dashboard' : 'Get Started';
+  const bookTo = profile
+    ? profile.role === 'PATIENT'
+      ? '/patient/book'
+      : roleHomePath(profile.role)
+    : '/login';
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
       {/* Hero */}
-      <section className="grid items-center gap-10 lg:grid-cols-2" aria-labelledby="hero-heading">
+      <section
+        className="relative grid items-center gap-12 overflow-hidden py-14 sm:py-[90px] lg:grid-cols-2"
+        aria-labelledby="hero-heading"
+      >
         <div>
-          <p className="text-sm font-bold tracking-wide text-primary uppercase">
-            Connecting Patients, Doctors &amp; Better Healthcare.
-          </p>
-          <h1 id="hero-heading" className="mt-3 text-4xl font-bold text-heading sm:text-5xl">
-            Your Health, Connected.
+          <h1 id="hero-heading" className="text-5xl font-extrabold tracking-tight text-white sm:text-[64px] sm:leading-[1.05]">
+            Medi<span className="glow-text text-portal-cyan">Connect</span>
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-body/90 sm:text-lg">
-            Manage appointments, connect with doctors and access your healthcare information
-            through one simple and secure platform.
+          <p className="mt-3 text-2xl font-bold text-white sm:text-[30px]">
+            Patient Healthcare System
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link to={getStartedTo} className="btn-primary inline-flex items-center gap-2">
+          <p className="glow-text mt-2 text-xl font-semibold text-portal-cyan sm:text-2xl">
+            Your Health, Our Priority.
+          </p>
+          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-portal-pale">
+            Book appointments, manage your medical records and find blood donors — all in one
+            place.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link to={getStartedTo} className="btn-glow min-h-[50px] min-w-[170px]">
               {getStartedLabel}
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
-            {!profile && (
-              <Link to="/login" className="btn-outline inline-flex items-center gap-2">
-                Login
-              </Link>
-            )}
             <button
               type="button"
-              className="btn-outline inline-flex items-center gap-2"
+              className="btn-ghost-cyan min-h-[50px]"
               onClick={() =>
                 document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
               }
@@ -128,268 +152,344 @@ export default function Landing() {
               Explore Services
             </button>
           </div>
-          <ul className="mt-7 space-y-2 text-sm text-body/85">
+          <ul className="mt-8 space-y-2.5 text-sm text-portal-pale-2">
             <li className="flex items-start gap-2">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-portal-cyan" aria-hidden />
               Role-based access for patients, doctors, and administrators.
             </li>
             <li className="flex items-start gap-2">
-              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-portal-cyan" aria-hidden />
               Clear appointment statuses — no guessing about your booking.
             </li>
           </ul>
         </div>
 
-        <div className="card p-6 sm:p-8" aria-hidden="true">
-          <div className="flex justify-center">
-            <Logo className="h-24 sm:h-28" />
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-table-head p-4 text-center">
-              <CalendarCheck className="mx-auto h-8 w-8 text-primary" />
-              <p className="mt-2 text-sm font-semibold text-heading">Appointments</p>
-              <p className="text-xs text-body/75">Book a time slot</p>
+        {/* Hero visual: logo floating in cyan glow rings with an ECG line,
+            recreating the original portal's frameless glowing artwork. */}
+        <div className="relative mx-auto w-full max-w-[540px]" aria-hidden="true">
+          <div className="absolute inset-0 -z-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(53,213,255,0.28),transparent_65%)] blur-2xl" />
+          <div className="absolute top-1/2 left-1/2 aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-portal-cyan/25" />
+          <div className="absolute top-1/2 left-1/2 aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-portal-cyan/35 shadow-[0_0_40px_rgba(53,213,255,0.25)]" />
+          <Plus className="absolute top-6 left-8 h-5 w-5 text-portal-cyan/60" />
+          <Plus className="absolute top-16 right-10 h-4 w-4 text-portal-cyan/50" />
+          <Plus className="absolute bottom-20 left-4 h-4 w-4 text-portal-cyan/40" />
+          <Plus className="absolute right-6 bottom-10 h-5 w-5 text-portal-cyan/60" />
+          <div className="relative px-6 py-14 sm:py-16">
+            <div className="mx-auto w-fit rounded-3xl bg-white px-6 py-5 shadow-[0_0_50px_rgba(53,213,255,0.45)]">
+              <Logo className="h-24 w-[300px] max-w-full sm:h-28 sm:w-[340px]" />
             </div>
-            <div className="rounded-xl bg-table-head p-4 text-center">
-              <Stethoscope className="mx-auto h-8 w-8 text-primary" />
-              <p className="mt-2 text-sm font-semibold text-heading">Doctors</p>
-              <p className="text-xs text-body/75">By specialization</p>
-            </div>
-            <div className="rounded-xl bg-table-head p-4 text-center">
-              <ClipboardList className="mx-auto h-8 w-8 text-primary" />
-              <p className="mt-2 text-sm font-semibold text-heading">Records</p>
-              <p className="text-xs text-body/75">Diagnosis &amp; prescription</p>
-            </div>
-            <div className="rounded-xl bg-table-head p-4 text-center">
-              <HeartPulse className="mx-auto h-8 w-8 text-primary" />
-              <p className="mt-2 text-sm font-semibold text-heading">Blood Donors</p>
-              <p className="text-xs text-body/75">By group &amp; city</p>
+            <svg
+              viewBox="0 0 480 70"
+              className="mx-auto mt-8 w-full max-w-[440px] drop-shadow-[0_0_10px_rgba(53,213,255,0.8)]"
+              fill="none"
+            >
+              <polyline
+                points="0,35 150,35 175,35 195,12 215,58 232,35 320,35 340,35 358,18 375,52 390,35 480,35"
+                stroke="#35d5ff"
+                strokeWidth="3"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="mt-6 grid grid-cols-2 gap-3 text-center">
+              {[
+                { icon: CalendarCheck, label: 'Appointments', hint: 'Book a time slot' },
+                { icon: Stethoscope, label: 'Doctors', hint: 'By specialization' },
+                { icon: ClipboardList, label: 'Records', hint: 'Diagnosis & prescription' },
+                { icon: HeartPulse, label: 'Blood Donors', hint: 'By group & city' },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-portal-cyan/25 bg-portal-card/80 px-3 py-4 shadow-[0_0_20px_rgba(53,213,255,0.12)]"
+                >
+                  <item.icon className="mx-auto h-7 w-7 text-portal-cyan" />
+                  <p className="mt-2 text-sm font-semibold text-white">{item.label}</p>
+                  <p className="text-xs text-portal-pale-2">{item.hint}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section id="services" className="mt-16 scroll-mt-24" aria-labelledby="services-heading">
-        <h2 id="services-heading" className="text-2xl font-bold text-heading sm:text-3xl">
-          What MediConnect Offers
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body/85 sm:text-base">
-          Everything a small clinic or community healthcare service needs to connect patients with
-          doctors — without paperwork or phone tag.
-        </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Services */}
+      <section id="services" className="scroll-mt-28 py-[60px] sm:py-[90px]" aria-labelledby="services-heading">
+        <SectionHeading
+          id="services-heading"
+          sub="Everything you need for better healthcare, all in one place."
+        >
+          Our Healthcare Services
+        </SectionHeading>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature) => (
-            <article key={feature.title} className="card p-5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-table-head text-primary">
-                <feature.icon className="h-6 w-6" aria-hidden />
+            <article
+              key={feature.title}
+              className="portal-card portal-card-hover flex flex-col items-center p-9 text-center"
+            >
+              <div className="portal-icon-tile h-[75px] w-[75px]">
+                <feature.icon className="h-9 w-9" aria-hidden />
               </div>
-              <h3 className="mt-4 text-base font-bold text-heading">{feature.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body/85">{feature.text}</p>
+              <h3 className="mt-6 text-xl font-bold text-portal-cyan">{feature.title}</h3>
+              <p className="mt-3 flex-1 text-base leading-relaxed text-portal-pale">{feature.text}</p>
+              <Link to={getStartedTo} className="btn-ghost-cyan mt-6 px-6! py-2.5! text-sm">
+                {feature.action}
+              </Link>
             </article>
           ))}
         </div>
       </section>
 
+      {/* Book an appointment */}
+      <section className="py-[60px] sm:py-[90px]" aria-labelledby="book-heading">
+        <SectionHeading id="book-heading">Book an Appointment</SectionHeading>
+        <div className="portal-card mx-auto mt-12 max-w-3xl px-6 py-12 text-center sm:px-12">
+          {profile ? (
+            <>
+              <CalendarCheck className="mx-auto h-12 w-12 text-portal-cyan" aria-hidden />
+              <h3 className="glow-text mt-5 text-2xl font-bold text-portal-cyan">
+                Ready When You Are
+              </h3>
+              <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-portal-pale">
+                Choose a doctor, pick a date and time slot, and confirm your booking from your
+                dashboard.
+              </p>
+              <Link to={bookTo} className="btn-glow mt-7 min-h-[50px]">
+                Book Appointment
+                <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+            </>
+          ) : (
+            <>
+              <Lock className="mx-auto h-12 w-12 text-portal-cyan" aria-hidden />
+              <h3 className="glow-text mt-5 text-2xl font-bold text-portal-cyan">Login Required</h3>
+              <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-portal-pale">
+                Login to your account to request an appointment. Please sign in before booking an
+                appointment.
+              </p>
+              <Link to="/login" className="btn-glow mt-7 min-h-[50px]">
+                Login Now
+                <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+            </>
+          )}
+        </div>
+      </section>
+
       {/* Benefits */}
-      <section className="mt-16 grid gap-4 lg:grid-cols-2" aria-label="Benefits for patients and doctors">
-        <article className="card p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
-              <Users className="h-6 w-6" aria-hidden />
+      <section className="grid gap-6 py-[60px] sm:py-[90px] lg:grid-cols-2" aria-label="Benefits for patients and doctors">
+        <article className="portal-card p-8 sm:p-10">
+          <div className="flex items-center gap-4">
+            <div className="portal-icon-tile h-[60px] w-[60px] shrink-0">
+              <Users className="h-7 w-7" aria-hidden />
             </div>
-            <h2 className="text-xl font-bold text-heading">For Patients</h2>
+            <h2 className="glow-text text-2xl font-bold text-portal-cyan">For Patients</h2>
           </div>
-          <ul className="mt-5 space-y-3 text-sm leading-relaxed text-body/90">
+          <ul className="mt-6 space-y-3 text-[15px] leading-relaxed text-portal-pale">
             {PATIENT_BENEFITS.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <li key={benefit} className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-portal-cyan" aria-hidden />
                 <span>{benefit}</span>
               </li>
             ))}
           </ul>
-          <Link to={getStartedTo} className="btn-primary mt-6 inline-flex items-center gap-2">
+          <Link to={getStartedTo} className="btn-glow mt-8">
             {profile ? 'Open Your Dashboard' : 'Create a Patient Account'}
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </article>
 
-        <article className="card p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
-              <Stethoscope className="h-6 w-6" aria-hidden />
+        <article className="portal-card p-8 sm:p-10">
+          <div className="flex items-center gap-4">
+            <div className="portal-icon-tile h-[60px] w-[60px] shrink-0">
+              <Stethoscope className="h-7 w-7" aria-hidden />
             </div>
-            <h2 className="text-xl font-bold text-heading">For Doctors</h2>
+            <h2 className="glow-text text-2xl font-bold text-portal-cyan">For Doctors</h2>
           </div>
-          <ul className="mt-5 space-y-3 text-sm leading-relaxed text-body/90">
+          <ul className="mt-6 space-y-3 text-[15px] leading-relaxed text-portal-pale">
             {DOCTOR_BENEFITS.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <li key={benefit} className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-portal-cyan" aria-hidden />
                 <span>{benefit}</span>
               </li>
             ))}
           </ul>
-          <Link to={getStartedTo} className="btn-outline mt-6 inline-flex items-center gap-2">
+          <Link to={getStartedTo} className="btn-ghost-cyan mt-8">
             {profile ? 'Open Your Dashboard' : 'Register as a Doctor'}
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </article>
       </section>
 
       {/* How booking works */}
-      <section className="mt-16" aria-labelledby="how-heading">
-        <h2 id="how-heading" className="text-2xl font-bold text-heading sm:text-3xl">
+      <section className="py-[60px] sm:py-[90px]" aria-labelledby="how-heading">
+        <SectionHeading
+          id="how-heading"
+          sub="Four simple steps from finding a doctor to receiving your medical record."
+        >
           How Booking Works
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body/85 sm:text-base">
-          Four simple steps from finding a doctor to receiving your medical record.
-        </p>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        </SectionHeading>
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {BOOKING_STEPS.map((step, index) => (
-            <li key={step.title} className="card p-5">
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
-                  <step.icon className="h-6 w-6" aria-hidden />
-                </div>
-                <span className="text-2xl font-bold text-primary/40" aria-hidden>
-                  {index + 1}
-                </span>
+            <li key={step.title} className="portal-card portal-card-hover relative p-8 text-center">
+              <span className="glow-text absolute top-5 right-6 text-3xl font-extrabold text-portal-cyan/50" aria-hidden>
+                {index + 1}
+              </span>
+              <div className="portal-icon-tile mx-auto h-[75px] w-[75px]">
+                <step.icon className="h-9 w-9" aria-hidden />
               </div>
-              <h3 className="mt-4 text-base font-bold text-heading">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body/85">{step.text}</p>
+              <h3 className="mt-6 text-lg font-bold text-portal-cyan">{step.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-portal-pale">{step.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
       {/* Medical records + blood donors */}
-      <section className="mt-16 grid gap-4 lg:grid-cols-2">
-        <article className="card p-6 sm:p-8" aria-labelledby="records-heading">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
-              <ClipboardList className="h-6 w-6" aria-hidden />
+      <section className="grid gap-6 py-[60px] sm:py-[90px] lg:grid-cols-2">
+        <article className="portal-card p-8 sm:p-10" aria-labelledby="records-heading">
+          <div className="flex items-center gap-4">
+            <div className="portal-icon-tile h-[60px] w-[60px] shrink-0">
+              <ClipboardList className="h-7 w-7" aria-hidden />
             </div>
-            <h2 id="records-heading" className="text-xl font-bold text-heading">
+            <h2 id="records-heading" className="glow-text text-2xl font-bold text-portal-cyan">
               Your Medical Records, Organised
             </h2>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-body/90">
+          <p className="mt-5 text-[15px] leading-relaxed text-portal-pale">
             When a doctor completes your visit, they can record the diagnosis, prescription, and
             any notes from the consultation. You can open your records from your dashboard at any
             time — useful for follow-up visits, remembering a prescription, or sharing your
             history with another doctor.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-body/90">
+          <p className="mt-3 text-[15px] leading-relaxed text-portal-pale">
             Records are linked to you and the treating doctor, and access is limited by role, so
             your health information is not visible to other patients.
           </p>
-          <Link to={getStartedTo} className="btn-outline mt-6 inline-flex items-center gap-2">
+          <Link to={getStartedTo} className="btn-ghost-cyan mt-7">
             {profile ? 'View Your Dashboard' : 'Get Started to View Records'}
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </article>
 
-        <article className="card p-6 sm:p-8" aria-labelledby="donors-heading">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
-              <Droplets className="h-6 w-6" aria-hidden />
+        <article className="portal-card p-8 sm:p-10" aria-labelledby="donors-heading">
+          <div className="flex items-center gap-4">
+            <div className="portal-icon-tile h-[60px] w-[60px] shrink-0">
+              <Droplets className="h-7 w-7" aria-hidden />
             </div>
-            <h2 id="donors-heading" className="text-xl font-bold text-heading">
+            <h2 id="donors-heading" className="glow-text text-2xl font-bold text-portal-cyan">
               Find a Blood Donor — or Become One
             </h2>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-body/90">
+          <p className="mt-5 text-[15px] leading-relaxed text-portal-pale">
             In an emergency, finding a matching blood group nearby can save valuable time. The
             MediConnect donor directory lets you search by blood group and city and see who is
             currently available.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-body/90">
+          <p className="mt-3 text-[15px] leading-relaxed text-portal-pale">
             Donors choose whether their phone number is shown in the directory, so contact
             details are only shared with consent.
           </p>
-          <Link to={getStartedTo} className="btn-primary mt-6 inline-flex items-center gap-2">
+          <Link to={getStartedTo} className="btn-glow mt-7">
             {profile ? 'Open the Donor Directory' : 'Join as a Blood Donor'}
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </article>
       </section>
 
+      {/* About */}
+      <section className="py-[60px] text-center sm:py-[90px]" aria-labelledby="about-heading">
+        <SectionHeading id="about-heading">About MediConnect</SectionHeading>
+        <p className="mx-auto mt-6 max-w-[850px] text-base leading-relaxed text-portal-pale sm:text-[17px]">
+          MediConnect is a student healthcare management project designed to simplify appointment
+          management, medical records and blood donor discovery. Connecting Patients, Doctors
+          &amp; Better Healthcare — patients, doctors, and administrators each get a dashboard
+          built for their role, in one simple and secure platform.
+        </p>
+        <Link to="/about" className="btn-ghost-cyan mt-8">
+          Learn More About Us
+          <ArrowRight className="h-5 w-5" aria-hidden />
+        </Link>
+      </section>
+
       {/* Contact */}
-      <section className="mt-16" aria-labelledby="contact-heading">
-        <div className="card p-6 sm:p-8">
-          <h2 id="contact-heading" className="text-2xl font-bold text-heading">
-            Talk to Us
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body/85 sm:text-base">
-            Questions about MediConnect, your account, or an appointment? Reach the team using the
-            details below, or send a message through the contact page.
-          </p>
+      <section className="py-[60px] sm:py-[90px]" aria-labelledby="contact-heading">
+        <SectionHeading
+          id="contact-heading"
+          sub="Questions about MediConnect, your account, or an appointment? Reach the team using the details below, or send a message through the contact page."
+        >
+          Talk to Us
+        </SectionHeading>
+        <div className="portal-card mx-auto mt-12 max-w-4xl p-8 sm:p-10">
           {settings ? (
-            <ul className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
+            <ul className="grid gap-6 text-[15px] sm:grid-cols-3">
               <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                <div className="portal-icon-tile h-11 w-11 shrink-0 rounded-xl!">
+                  <Mail className="h-5 w-5" aria-hidden />
+                </div>
                 <span>
-                  <span className="block font-semibold text-heading">Email</span>
-                  <a href={`mailto:${settings.contactEmail}`} className="text-primary hover:underline">
+                  <span className="block font-semibold text-white">Email</span>
+                  <a href={`mailto:${settings.contactEmail}`} className="break-all text-portal-cyan hover:underline">
                     {settings.contactEmail}
                   </a>
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                <div className="portal-icon-tile h-11 w-11 shrink-0 rounded-xl!">
+                  <Phone className="h-5 w-5" aria-hidden />
+                </div>
                 <span>
-                  <span className="block font-semibold text-heading">Phone</span>
-                  <a href={`tel:${settings.contactPhone}`} className="text-primary hover:underline">
+                  <span className="block font-semibold text-white">Phone</span>
+                  <a href={`tel:${settings.contactPhone}`} className="text-portal-cyan hover:underline">
                     {settings.contactPhone}
                   </a>
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                <div className="portal-icon-tile h-11 w-11 shrink-0 rounded-xl!">
+                  <MapPin className="h-5 w-5" aria-hidden />
+                </div>
                 <span>
-                  <span className="block font-semibold text-heading">Address</span>
-                  <span className="text-body/90">{settings.address}</span>
+                  <span className="block font-semibold text-white">Address</span>
+                  <span className="text-portal-pale">{settings.address}</span>
                 </span>
               </li>
             </ul>
           ) : (
-            <p className="mt-6 text-sm text-body/80">
+            <p className="text-center text-[15px] text-portal-pale">
               Contact details are available on the contact page.
             </p>
           )}
-          <Link to="/contact" className="btn-primary mt-7 inline-flex items-center gap-2">
-            Contact Us
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
+          <div className="mt-8 text-center">
+            <Link to="/contact" className="btn-glow">
+              Contact Us
+              <ArrowRight className="h-5 w-5" aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="mt-16 rounded-2xl bg-primary px-6 py-10 text-center text-white sm:px-10" aria-labelledby="cta-heading">
-        <HeartPulse className="mx-auto h-10 w-10" aria-hidden />
-        <h2 id="cta-heading" className="mt-4 text-2xl font-bold sm:text-3xl">
-          Ready to Connect Your Healthcare?
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
-          Create your account as a patient or doctor and manage appointments, records, and blood
-          donor information from one simple dashboard.
-        </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link
-            to={getStartedTo}
-            className="inline-flex items-center gap-2 rounded-[0.625rem] bg-white px-5 py-2.5 font-semibold text-heading transition hover:bg-table-head"
-          >
-            {getStartedLabel}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-          {!profile && (
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 rounded-[0.625rem] border border-white/70 px-5 py-2.5 font-semibold text-white transition hover:bg-white/10"
-            >
-              Login
+      <section className="pb-[90px]" aria-labelledby="cta-heading">
+        <div className="portal-card px-6 py-14 text-center sm:px-10">
+          <HeartPulse className="mx-auto h-12 w-12 text-portal-cyan drop-shadow-[0_0_14px_rgba(53,213,255,0.7)]" aria-hidden />
+          <h2 id="cta-heading" className="glow-text mt-5 text-3xl font-bold text-portal-cyan sm:text-[36px]">
+            Ready to Connect Your Healthcare?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-portal-pale">
+            Create your account as a patient or doctor and manage appointments, records, and blood
+            donor information from one simple dashboard.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to={getStartedTo} className="btn-glow min-h-[50px] min-w-[170px]">
+              {getStartedLabel}
+              <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
-          )}
+            {!profile && (
+              <Link to="/login" className="btn-ghost-cyan min-h-[50px]">
+                Login
+              </Link>
+            )}
+          </div>
         </div>
       </section>
     </div>

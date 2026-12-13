@@ -1,5 +1,7 @@
 # MediConnect
 
+**Live demo:** https://medi-connect-blue-theta.vercel.app
+
 **Healthcare, connected — appointments, medical records, blood donors, and
 payments in one place for patients, doctors, and administrators.**
 
@@ -52,7 +54,7 @@ payments, blood donors, and site settings.
   fallback if WebAssembly is unavailable
 - **React 19** + **React Router** for the UI
 - **Vite** for dev server and builds
-- **Tailwind CSS** for styling (Sky Blue + White theme)
+- **Tailwind CSS** for styling (original hospital-portal look: dark navy + neon cyan public pages, light login, Sky Blue + White dashboards)
 - **Lucide** icons
 - **Supabase** (Postgres + Auth + Row Level Security) for the real
   backend — optional, see below

@@ -4,7 +4,7 @@ import { errorMessage, useToast } from '../../context/ToastContext';
 import { isValidEmail } from '../../lib/domain';
 import { dataService } from '../../lib/service';
 import { useAsync } from '../../lib/useAsync';
-import { ErrorBanner, Field, Loading, PageTitle } from '../../components/ui';
+import { ErrorBanner, Field, Loading } from '../../components/ui';
 
 export default function Contact() {
   const toast = useToast();
@@ -62,24 +62,29 @@ export default function Contact() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <PageTitle
-        title="Contact Us"
-        subtitle="Connecting Patients, Doctors & Better Healthcare. Send us a message and the MediConnect team will get back to you."
-      />
+    <div className="mx-auto w-full max-w-6xl px-4 py-[60px] sm:px-6 sm:py-[90px]">
+      <div className="text-center">
+        <h1 className="glow-text text-3xl font-bold text-portal-cyan sm:text-[42px] sm:leading-tight">
+          Contact Us
+        </h1>
+        <p className="mx-auto mt-3 max-w-2xl text-base text-portal-pale-2">
+          Connecting Patients, Doctors &amp; Better Healthcare. Send us a message and the
+          MediConnect team will get back to you.
+        </p>
+      </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <section className="card p-6 sm:p-8 lg:col-span-2" aria-labelledby="contact-info-heading">
-          <h2 id="contact-info-heading" className="text-lg font-bold text-heading">
+      <div className="mt-12 grid gap-6 lg:grid-cols-5">
+        <section className="portal-card p-8 sm:p-10 lg:col-span-2" aria-labelledby="contact-info-heading">
+          <h2 id="contact-info-heading" className="glow-text text-xl font-bold text-portal-cyan">
             Contact Information
           </h2>
 
-          {settingsLoading && <Loading label="Loading contact details…" />}
+          {settingsLoading && <Loading label="Loading contact details…" className="text-portal-cyan" />}
 
           {!settingsLoading && settingsError && (
             <div>
               <ErrorBanner message={`Could not load contact details. ${settingsError}`} />
-              <button type="button" className="btn-outline" onClick={reloadSettings}>
+              <button type="button" className="btn-ghost-cyan" onClick={reloadSettings}>
                 Try Again
               </button>
             </div>
@@ -88,51 +93,51 @@ export default function Contact() {
           {!settingsLoading && settings && (
             <ul className="mt-5 space-y-5 text-sm">
               <li className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-table-head text-primary">
+                <div className="portal-icon-tile h-11 w-11 shrink-0 rounded-xl!">
                   <Mail className="h-5 w-5" aria-hidden />
                 </div>
                 <span>
-                  <span className="block font-semibold text-heading">Email</span>
-                  <a href={`mailto:${settings.contactEmail}`} className="break-all text-primary hover:underline">
+                  <span className="block font-semibold text-white">Email</span>
+                  <a href={`mailto:${settings.contactEmail}`} className="break-all text-portal-cyan hover:underline">
                     {settings.contactEmail}
                   </a>
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-table-head text-primary">
+                <div className="portal-icon-tile h-11 w-11 shrink-0 rounded-xl!">
                   <Phone className="h-5 w-5" aria-hidden />
                 </div>
                 <span>
-                  <span className="block font-semibold text-heading">Phone</span>
-                  <a href={`tel:${settings.contactPhone}`} className="text-primary hover:underline">
+                  <span className="block font-semibold text-white">Phone</span>
+                  <a href={`tel:${settings.contactPhone}`} className="text-portal-cyan hover:underline">
                     {settings.contactPhone}
                   </a>
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-table-head text-primary">
+                <div className="portal-icon-tile h-11 w-11 shrink-0 rounded-xl!">
                   <MapPin className="h-5 w-5" aria-hidden />
                 </div>
                 <span>
-                  <span className="block font-semibold text-heading">Address</span>
-                  <span className="text-body/90">{settings.address}</span>
+                  <span className="block font-semibold text-white">Address</span>
+                  <span className="text-portal-pale">{settings.address}</span>
                 </span>
               </li>
             </ul>
           )}
 
-          <p className="mt-6 rounded-xl bg-table-head p-4 text-sm leading-relaxed text-body/90">
+          <p className="mt-6 rounded-2xl border border-portal-cyan/25 bg-portal-input p-4 text-sm leading-relaxed text-portal-pale">
             Messages sent through this form are stored for the MediConnect admin team to read and
             follow up. Please do not include sensitive medical details in your message — for
             anything about a specific appointment or record, sign in to your account first.
           </p>
         </section>
 
-        <section className="card p-6 sm:p-8 lg:col-span-3" aria-labelledby="contact-form-heading">
-          <h2 id="contact-form-heading" className="text-lg font-bold text-heading">
+        <section className="portal-card p-8 sm:p-10 lg:col-span-3" aria-labelledby="contact-form-heading">
+          <h2 id="contact-form-heading" className="glow-text text-xl font-bold text-portal-cyan">
             Send a Message
           </h2>
-          <p className="mt-1 text-sm text-body/80">
+          <p className="mt-1 text-sm text-portal-pale-2">
             Fill in the form below. Fields marked with * are required.
           </p>
 
@@ -142,7 +147,7 @@ export default function Contact() {
             </div>
           )}
 
-          <form className="mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
+          <form className="dark-form mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Your Name *" htmlFor="contact-name" error={errors.name}>
                 <input
@@ -200,7 +205,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="btn-primary inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
+              className="btn-glow disabled:cursor-not-allowed disabled:opacity-55"
               disabled={submitting}
             >
               {submitting ? (

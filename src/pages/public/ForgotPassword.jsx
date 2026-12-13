@@ -48,16 +48,20 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-10 sm:py-14">
-      <div className="card p-6 sm:p-8">
+    <div className="mx-auto w-full max-w-[440px] px-4 py-10 sm:py-14">
+      <div className="rounded-xl bg-portal-register-card p-7 shadow-[0_24px_55px_rgba(0,0,0,0.45)] sm:p-9">
         <div className="flex justify-center">
-          <Logo className="h-20" />
+          <span className="rounded-xl bg-white px-3 py-1.5">
+            <Logo className="h-[54px] w-[170px]" />
+          </span>
         </div>
-        <h1 className="mt-4 text-center text-2xl font-bold text-heading">Forgot Password</h1>
-        <p className="mt-1 text-center text-sm text-body/80">
+        <h1 className="mt-5 text-center text-[30px] font-bold text-white">
+          Forgot <span className="glow-text text-portal-cyan">Password</span>
+        </h1>
+        <p className="mt-1 text-center text-sm text-portal-pale-2">
           Connecting Patients, Doctors &amp; Better Healthcare.
         </p>
-        <p className="mt-3 text-center text-sm leading-relaxed text-body/85">
+        <p className="mt-3 text-center text-sm leading-relaxed text-portal-pale">
           Enter the email address you registered with and we will start the password reset process
           for your account.
         </p>
@@ -70,17 +74,17 @@ export default function ForgotPassword() {
 
         {resultMessage && (
           <div
-            className="mt-5 rounded-xl border border-line bg-table-head px-4 py-3 text-sm leading-relaxed text-heading-2"
+            className="mt-5 rounded-lg border border-portal-cyan/30 bg-portal-input px-4 py-3 text-sm leading-relaxed text-portal-pale"
             role="status"
           >
             <p className="flex items-start gap-2">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-portal-cyan" aria-hidden />
               <span>{resultMessage}</span>
             </p>
           </div>
         )}
 
-        <form className="mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
+        <form className="dark-form mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
           <Field label="Email Address" htmlFor="forgot-email" error={emailError || undefined}>
             <input
               id="forgot-email"
@@ -97,7 +101,7 @@ export default function ForgotPassword() {
 
           <button
             type="submit"
-            className="btn-primary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
+            className="btn-cyan-solid flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
             disabled={submitting}
           >
             {submitting ? (
@@ -114,23 +118,23 @@ export default function ForgotPassword() {
           </button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-body/85">
+        <p className="mt-5 text-center text-sm text-portal-pale">
           Remembered your password?{' '}
-          <Link to="/login" className="font-semibold text-primary hover:underline">
+          <Link to="/login" className="font-semibold text-portal-cyan hover:underline">
             Back to Login
           </Link>
         </p>
-        <p className="mt-2 text-center text-sm text-body/85">
+        <p className="mt-2 text-center text-sm text-portal-pale">
           New to MediConnect?{' '}
-          <Link to="/register" className="font-semibold text-primary hover:underline">
+          <Link to="/register" className="font-semibold text-portal-cyan hover:underline">
             Create an account
           </Link>
         </p>
 
-        <div className="mt-6 border-t border-line pt-4 text-center">
+        <div className="mt-6 border-t border-slate-600/60 pt-4 text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-portal-cyan hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             Back to Home

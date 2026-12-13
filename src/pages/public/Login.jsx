@@ -65,16 +65,16 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-10 sm:py-14">
-      <div className="card p-6 sm:p-8">
+    <div className="mx-auto w-full max-w-[430px] px-4 py-10 sm:py-14">
+      <div className="rounded-2xl bg-white p-8 shadow-[0_18px_45px_rgba(23,105,170,0.16)] sm:p-10">
         <div className="flex justify-center">
-          <Logo className="h-20" />
+          <Logo className="h-[60px] w-[180px]" />
         </div>
-        <h1 className="mt-4 text-center text-2xl font-bold text-heading">Welcome Back</h1>
-        <p className="mt-1 text-center text-sm text-body/80">
+        <h1 className="mt-5 text-center text-[28px] font-bold text-[#1769aa]">Welcome Back</h1>
+        <p className="mt-1 text-center text-sm text-slate-500">
           Connecting Patients, Doctors &amp; Better Healthcare.
         </p>
-        <p className="mt-2 text-center text-sm text-body/80">
+        <p className="mt-2 text-center text-sm text-slate-500">
           Sign in with the email and password you registered with.
         </p>
 
@@ -84,7 +84,7 @@ export default function Login() {
           </div>
         )}
 
-        <form className="mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
+        <form className="light-form mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
           <Field label="Email Address" htmlFor="login-email" error={errors.email}>
             <input
               id="login-email"
@@ -130,14 +130,14 @@ export default function Login() {
           </Field>
 
           <div className="text-right">
-            <Link to="/forgot-password" className="text-sm font-semibold text-primary hover:underline">
+            <Link to="/forgot-password" className="text-sm font-semibold text-[#1769aa] hover:underline">
               Forgot your password?
             </Link>
           </div>
 
           <button
             type="submit"
-            className="btn-primary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
+            className="btn-login flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
             disabled={submitting}
           >
             {submitting ? (
@@ -154,22 +154,27 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-body/85">
-          New to MediConnect?{' '}
-          <Link to="/register" className="font-semibold text-primary hover:underline">
-            Create an account
+        <p className="mt-5 text-center text-sm text-slate-600">
+          Don&apos;t have an account?{' '}
+          <Link to="/register" className="font-semibold text-[#1769aa] hover:underline">
+            Register
+          </Link>
+        </p>
+        <p className="mt-2 text-center text-sm">
+          <Link to="/" className="font-semibold text-[#1769aa] hover:underline">
+            Back to Home
           </Link>
         </p>
 
         {isDemoMode && (
           <section
-            className="mt-6 rounded-xl border border-line bg-table-head p-4"
+            className="mt-6 rounded-xl border border-[#cce8fa] bg-[#eaf4fe] p-4"
             aria-labelledby="demo-logins-heading"
           >
-            <h2 id="demo-logins-heading" className="text-sm font-bold text-heading">
+            <h2 id="demo-logins-heading" className="text-sm font-bold text-[#1769aa]">
               Demo logins (demo mode only)
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-body/80">
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
               This copy of MediConnect is running in demo mode with sample accounts. Choose one to
               fill the form, then press Login.
             </p>
@@ -177,10 +182,10 @@ export default function Login() {
               {DEMO_ACCOUNTS.map((account) => (
                 <li
                   key={account.email}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-card px-3 py-2"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2"
                 >
-                  <span className="min-w-0 text-xs text-body/90">
-                    <span className="block font-bold text-heading">{account.role}</span>
+                  <span className="min-w-0 text-xs text-slate-600">
+                    <span className="block font-bold text-[#1769aa]">{account.role}</span>
                     <span className="block break-all">{account.email}</span>
                     <span className="block">Password: {account.password}</span>
                   </span>

@@ -113,16 +113,20 @@ export default function Register() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-10 sm:py-14">
-      <div className="card p-6 sm:p-8">
+    <div className="mx-auto w-full max-w-[520px] px-4 py-10 sm:py-14">
+      <div className="rounded-xl bg-portal-register-card p-7 shadow-[0_24px_55px_rgba(0,0,0,0.45)] sm:p-9">
         <div className="flex justify-center">
-          <Logo className="h-20" />
+          <span className="rounded-xl bg-white px-3 py-1.5">
+            <Logo className="h-[54px] w-[170px]" />
+          </span>
         </div>
-        <h1 className="mt-4 text-center text-2xl font-bold text-heading">Create Your Account</h1>
-        <p className="mt-1 text-center text-sm text-body/80">
+        <h1 className="mt-5 text-center text-[30px] font-bold text-white">
+          Create <span className="glow-text text-portal-cyan">Account</span>
+        </h1>
+        <p className="mt-1 text-center text-sm text-portal-pale-2">
           Connecting Patients, Doctors &amp; Better Healthcare.
         </p>
-        <p className="mt-3 rounded-xl bg-table-head px-4 py-3 text-center text-sm text-body/90">
+        <p className="mt-4 rounded-lg border border-portal-cyan/30 bg-portal-input px-4 py-3 text-center text-sm text-portal-pale">
           Your account is stored — sign in later with the same email and password.
         </p>
 
@@ -134,29 +138,29 @@ export default function Register() {
 
         {infoMessage && (
           <div
-            className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+            className="mt-5 rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200"
             role="status"
           >
             <p className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
               <span>{infoMessage}</span>
             </p>
-            <Link to="/login" className="mt-2 inline-block font-semibold text-primary hover:underline">
+            <Link to="/login" className="mt-2 inline-block font-semibold text-portal-cyan hover:underline">
               Go to Login
             </Link>
           </div>
         )}
 
-        <form className="mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
+        <form className="dark-form mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-heading-2">Account Type</legend>
+            <legend className="mb-2 text-sm font-semibold">Account Type</legend>
             <div className="grid grid-cols-2 gap-3">
               <label
                 htmlFor="register-role-patient"
-                className={`flex cursor-pointer items-center gap-2 rounded-[0.625rem] border px-4 py-3 text-sm font-semibold ${
+                className={`flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-3 text-sm font-semibold transition ${
                   role === 'PATIENT'
-                    ? 'border-primary bg-table-head text-heading'
-                    : 'border-line bg-card text-body/85'
+                    ? 'border-portal-cyan bg-portal-input text-white shadow-[0_0_16px_rgba(53,213,255,0.25)]'
+                    : 'border-slate-600 bg-transparent text-portal-pale hover:border-portal-cyan/60'
                 }`}
               >
                 <input
@@ -167,16 +171,16 @@ export default function Register() {
                   checked={role === 'PATIENT'}
                   onChange={() => setRole('PATIENT')}
                   disabled={submitting}
-                  className="h-4 w-4 accent-[#0788cc]"
+                  className="h-4 w-4 accent-[#35d5ff]"
                 />
                 Patient
               </label>
               <label
                 htmlFor="register-role-doctor"
-                className={`flex cursor-pointer items-center gap-2 rounded-[0.625rem] border px-4 py-3 text-sm font-semibold ${
+                className={`flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-3 text-sm font-semibold transition ${
                   role === 'DOCTOR'
-                    ? 'border-primary bg-table-head text-heading'
-                    : 'border-line bg-card text-body/85'
+                    ? 'border-portal-cyan bg-portal-input text-white shadow-[0_0_16px_rgba(53,213,255,0.25)]'
+                    : 'border-slate-600 bg-transparent text-portal-pale hover:border-portal-cyan/60'
                 }`}
               >
                 <input
@@ -187,7 +191,7 @@ export default function Register() {
                   checked={role === 'DOCTOR'}
                   onChange={() => setRole('DOCTOR')}
                   disabled={submitting}
-                  className="h-4 w-4 accent-[#0788cc]"
+                  className="h-4 w-4 accent-[#35d5ff]"
                 />
                 Doctor
               </label>
@@ -253,7 +257,7 @@ export default function Register() {
               />
               <button
                 type="button"
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1.5 text-muted hover:text-heading"
+                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1.5 text-portal-pale-2 hover:text-portal-cyan"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 aria-pressed={showPassword}
                 onClick={() => setShowPassword((v) => !v)}
@@ -266,20 +270,20 @@ export default function Register() {
                 )}
               </button>
             </div>
-            <p id="register-password-hint" className="mt-1 text-xs text-body/75">
+            <p id="register-password-hint" className="mt-1 text-xs text-portal-pale-2">
               Use at least 8 characters with a letter and a number.
               {password && livePasswordProblems.length > 0 && (
-                <span className="text-red-700"> Still needs {livePasswordProblems.join(' and ')}.</span>
+                <span className="text-rose-300"> Still needs {livePasswordProblems.join(' and ')}.</span>
               )}
               {password && livePasswordProblems.length === 0 && (
-                <span className="font-semibold text-emerald-700"> This password meets the requirements.</span>
+                <span className="font-semibold text-emerald-300"> This password meets the requirements.</span>
               )}
             </p>
           </Field>
 
           {role === 'DOCTOR' && (
-            <fieldset className="space-y-4 rounded-xl border border-line bg-table-head/50 p-4">
-              <legend className="px-1 text-sm font-bold text-heading">Doctor Details</legend>
+            <fieldset className="space-y-4 rounded-lg border border-slate-600/70 bg-portal-input/50 p-4">
+              <legend className="px-1 text-sm font-bold">Doctor Details</legend>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field
                   label="Specialization"
@@ -348,7 +352,7 @@ export default function Register() {
                   />
                 </Field>
               </div>
-              <p className="text-xs leading-relaxed text-body/80">
+              <p className="text-xs leading-relaxed text-portal-pale-2">
                 These details appear in the doctor directory so patients can choose the right
                 doctor. You can update them later from your doctor profile.
               </p>
@@ -357,7 +361,7 @@ export default function Register() {
 
           <button
             type="submit"
-            className="btn-primary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
+            className="btn-cyan-solid flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-55"
             disabled={submitting}
           >
             {submitting ? (
@@ -374,10 +378,15 @@ export default function Register() {
           </button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-body/85">
+        <p className="mt-5 text-center text-sm text-portal-pale">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-primary hover:underline">
+          <Link to="/login" className="font-semibold text-portal-cyan hover:underline">
             Login
+          </Link>
+        </p>
+        <p className="mt-2 text-center text-sm">
+          <Link to="/" className="font-semibold text-portal-cyan hover:underline">
+            Back to Home
           </Link>
         </p>
       </div>

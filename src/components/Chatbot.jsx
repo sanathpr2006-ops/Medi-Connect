@@ -177,7 +177,7 @@ export default function Chatbot() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Close MediConnect Assistant chatbot' : 'Open MediConnect Assistant chatbot'}
         aria-expanded={open}
-        className="fixed right-4 bottom-4 z-[90] flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 md:right-6 md:bottom-6"
+        className="fixed right-4 bottom-4 z-[90] flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#3fdafa,#63eae6)] text-[#06283d] shadow-[0_0_26px_rgba(53,213,255,0.55)] transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-portal-cyan focus:ring-offset-2 focus:ring-offset-portal-bg md:right-6 md:bottom-6"
       >
         {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Sparkles className="h-6 w-6" aria-hidden="true" />}
       </button>
@@ -187,13 +187,13 @@ export default function Chatbot() {
           ref={panelRef}
           role="dialog"
           aria-label="MediConnect Assistant"
-          className={`fixed right-4 bottom-20 z-[90] flex max-h-[calc(100dvh-6rem)] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-2xl shadow-heading/20 md:right-6 md:bottom-24 md:max-h-[calc(100dvh-7rem)] ${
+          className={`fixed right-4 bottom-20 z-[90] flex max-h-[calc(100dvh-6rem)] flex-col overflow-hidden rounded-2xl border border-portal-cyan/30 bg-portal-header text-portal-pale shadow-[0_24px_60px_rgba(0,0,0,0.55),0_0_36px_rgba(53,213,255,0.18)] md:right-6 md:bottom-24 md:max-h-[calc(100dvh-7rem)] ${
             maximized ? 'h-[88dvh] w-[min(94vw,800px)]' : 'h-[min(80dvh,720px)] w-[min(94vw,400px)]'
           }`}
           style={pos && !maximized ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}
         >
           <header
-            className="flex shrink-0 cursor-move touch-none items-center gap-2 border-b border-line bg-table-head px-4 py-3 select-none"
+            className="flex shrink-0 cursor-move touch-none items-center gap-2 border-b border-portal-cyan/25 bg-portal-header px-4 py-3 select-none"
             onPointerDown={onDragStart}
             onPointerMove={onDragMove}
             onPointerUp={onDragEnd}
@@ -204,22 +204,22 @@ export default function Chatbot() {
             }}
             title="Drag to move · Double-click to maximize"
           >
-            <GripVertical className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+            <GripVertical className="h-5 w-5 shrink-0 text-portal-pale-2/70" aria-hidden="true" />
             <img
               src="/mediconnect-logo.jpg"
               alt=""
-              className="h-8 w-auto max-w-[110px] shrink-0 rounded object-contain"
+              className="h-8 w-auto max-w-[110px] shrink-0 rounded bg-white px-1 object-contain"
             />
             <div className="min-w-0 flex-1">
-              <h2 className="text-sm font-bold text-heading">MediConnect Assistant</h2>
-              <p className="text-xs text-muted">Ask anything — data answers are exact, general answers are AI</p>
+              <h2 className="text-sm font-bold text-white">MediConnect Assistant</h2>
+              <p className="text-xs text-portal-pale-2">Ask anything — data answers are exact, general answers are AI</p>
             </div>
             <button
               type="button"
               onClick={() => setMaximized((v) => !v)}
               aria-label={maximized ? 'Restore chatbot to small size' : 'Maximize chatbot'}
               title={maximized ? 'Restore to small size' : 'Maximize for a bigger view'}
-              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-heading hover:bg-white focus:outline-none focus:ring-2 focus:ring-primary"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-portal-pale hover:bg-white/10 hover:text-portal-cyan focus:outline-none focus:ring-2 focus:ring-portal-cyan"
             >
               {maximized ? (
                 <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -231,7 +231,7 @@ export default function Chatbot() {
               type="button"
               onClick={close}
               aria-label="Close MediConnect Assistant chatbot"
-              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-heading hover:bg-white focus:outline-none focus:ring-2 focus:ring-primary"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-portal-pale hover:bg-white/10 hover:text-portal-cyan focus:outline-none focus:ring-2 focus:ring-portal-cyan"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -241,19 +241,19 @@ export default function Chatbot() {
             ref={listRef}
             aria-live="polite"
             aria-label="Chat messages"
-            className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-app-bg/60 px-4 py-3"
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-portal-bg px-4 py-3"
           >
             {messages.map((m) => (
               <div
                 key={m.id}
                 className={
                   m.role === 'user'
-                    ? 'ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm whitespace-pre-wrap text-white'
-                    : 'mr-auto w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-line bg-white px-3 py-2 text-sm whitespace-pre-wrap text-body'
+                    ? 'ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-[linear-gradient(120deg,#3fdafa,#63eae6)] px-3 py-2 text-sm font-medium whitespace-pre-wrap text-[#06283d]'
+                    : 'mr-auto w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-portal-cyan/25 bg-portal-card px-3 py-2 text-sm whitespace-pre-wrap text-portal-pale'
                 }
               >
                 {m.ai && (
-                  <div className="mb-1 text-[11px] font-semibold tracking-wide text-muted uppercase">
+                  <div className="mb-1 text-[11px] font-semibold tracking-wide text-portal-cyan uppercase">
                     AI-generated
                   </div>
                 )}
@@ -263,7 +263,7 @@ export default function Chatbot() {
             {pending && (
               <div
                 role="status"
-                className="mr-auto w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-line bg-white px-3 py-2 text-sm text-muted italic"
+                className="mr-auto w-fit max-w-[85%] rounded-2xl rounded-bl-sm border border-portal-cyan/25 bg-portal-card px-3 py-2 text-sm text-portal-pale-2 italic"
               >
                 Thinking…
               </div>
@@ -277,7 +277,7 @@ export default function Chatbot() {
                 type="button"
                 disabled={pending}
                 onClick={() => ask(s)}
-                className="min-h-[40px] rounded-full border border-line bg-table-head px-2.5 py-1 text-xs text-heading transition hover:border-primary disabled:opacity-50"
+                className="min-h-[40px] rounded-full border border-portal-cyan/40 bg-transparent px-2.5 py-1 text-xs font-semibold text-portal-pale transition hover:bg-portal-cyan/10 hover:text-portal-cyan disabled:opacity-50"
               >
                 {s}
               </button>
@@ -285,7 +285,7 @@ export default function Chatbot() {
           </div>
 
           <form
-            className="flex shrink-0 items-center gap-2 border-t border-line px-3 py-3"
+            className="flex shrink-0 items-center gap-2 border-t border-portal-cyan/25 bg-portal-header px-3 py-3"
             onSubmit={(e) => {
               e.preventDefault();
               ask(input);
@@ -303,13 +303,13 @@ export default function Chatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask anything…"
               autoComplete="off"
-              className="input min-w-0 flex-1"
+              className="input-dark min-w-0 flex-1"
             />
             <button
               type="submit"
               disabled={pending || !input.trim()}
               aria-label="Send message"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary-dark disabled:opacity-50"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#3fdafa,#63eae6)] text-[#06283d] shadow-[0_0_18px_rgba(53,213,255,0.45)] transition hover:brightness-110 disabled:opacity-50"
             >
               <Send className="h-5 w-5" aria-hidden="true" />
             </button>

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { roleHomePath } from '../../lib/domain';
-import { Logo, PageTitle } from '../../components/ui';
+import { Logo } from '../../components/ui';
 
 const ROLE_CARDS = [
   {
@@ -80,26 +80,31 @@ export default function About() {
   const getStartedTo = profile ? roleHomePath(profile.role) : '/register';
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto w-full max-w-6xl px-4 py-[60px] sm:px-6 sm:py-[90px]">
       <div className="flex justify-center">
-        <Logo className="h-24 sm:h-28" />
+        <span className="rounded-3xl bg-white px-5 py-3 shadow-[0_0_45px_rgba(53,213,255,0.4)]">
+          <Logo className="h-20 w-[260px] max-w-full sm:h-24 sm:w-[300px]" />
+        </span>
       </div>
-      <p className="mt-4 text-center text-sm font-bold tracking-wide text-primary uppercase">
+      <p className="glow-text mt-6 text-center text-sm font-bold tracking-wide text-portal-cyan uppercase">
         Connecting Patients, Doctors &amp; Better Healthcare.
       </p>
 
-      <div className="mt-8">
-        <PageTitle
-          title="About MediConnect"
-          subtitle="One simple, secure platform for appointments, medical records, and blood donor information."
-        />
+      <div className="mt-10 text-center">
+        <h1 className="glow-text text-3xl font-bold text-portal-cyan sm:text-[42px] sm:leading-tight">
+          About MediConnect
+        </h1>
+        <p className="mx-auto mt-3 max-w-2xl text-base text-portal-pale-2">
+          One simple, secure platform for appointments, medical records, and blood donor
+          information.
+        </p>
       </div>
 
-      <section className="card p-6 sm:p-8" aria-labelledby="what-heading">
-        <h2 id="what-heading" className="text-xl font-bold text-heading">
+      <section className="portal-card mt-12 p-8 sm:p-10" aria-labelledby="what-heading">
+        <h2 id="what-heading" className="text-xl font-bold text-portal-cyan">
           What is MediConnect?
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-body/90 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-portal-pale sm:text-base">
           MediConnect is a healthcare management platform that brings patients, doctors, and
           administrators together in one place. Patients can find a doctor, book an appointment,
           and later view the medical record from that visit. Doctors can manage their appointment
@@ -107,40 +112,40 @@ export default function About() {
           current. Administrators oversee the whole system — doctors, patients, appointments,
           payments, blood donors, and settings.
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-body/90 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-portal-pale sm:text-base">
           The platform also includes a blood donor directory, so someone who needs blood can search
           by blood group and city, and willing donors can register to be found in an emergency.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          <div className="flex items-start gap-3 rounded-xl bg-table-head p-4">
-            <CalendarCheck className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
+          <div className="flex items-start gap-3 rounded-2xl border border-portal-cyan/25 bg-portal-input p-4">
+            <CalendarCheck className="mt-0.5 h-6 w-6 shrink-0 text-portal-cyan" aria-hidden />
             <div>
-              <p className="font-semibold text-heading">Appointments</p>
-              <p className="text-sm text-body/80">Book, confirm, complete, or cancel with a clear status at every step.</p>
+              <p className="font-semibold text-portal-cyan">Appointments</p>
+              <p className="text-sm text-portal-pale-2">Book, confirm, complete, or cancel with a clear status at every step.</p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-xl bg-table-head p-4">
-            <ClipboardList className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
+          <div className="flex items-start gap-3 rounded-2xl border border-portal-cyan/25 bg-portal-input p-4">
+            <ClipboardList className="mt-0.5 h-6 w-6 shrink-0 text-portal-cyan" aria-hidden />
             <div>
-              <p className="font-semibold text-heading">Medical Records</p>
-              <p className="text-sm text-body/80">Diagnosis, prescription, and notes stored against each patient.</p>
+              <p className="font-semibold text-portal-cyan">Medical Records</p>
+              <p className="text-sm text-portal-pale-2">Diagnosis, prescription, and notes stored against each patient.</p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-xl bg-table-head p-4">
-            <Droplets className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
+          <div className="flex items-start gap-3 rounded-2xl border border-portal-cyan/25 bg-portal-input p-4">
+            <Droplets className="mt-0.5 h-6 w-6 shrink-0 text-portal-cyan" aria-hidden />
             <div>
-              <p className="font-semibold text-heading">Blood Donors</p>
-              <p className="text-sm text-body/80">A searchable directory by blood group, city, and availability.</p>
+              <p className="font-semibold text-portal-cyan">Blood Donors</p>
+              <p className="text-sm text-portal-pale-2">A searchable directory by blood group, city, and availability.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="card mt-6 p-6 sm:p-8" aria-labelledby="mission-heading">
-        <h2 id="mission-heading" className="text-xl font-bold text-heading">
+      <section className="portal-card mt-6 p-8 sm:p-10" aria-labelledby="mission-heading">
+        <h2 id="mission-heading" className="text-xl font-bold text-portal-cyan">
           Our Mission
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-body/90 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-portal-pale sm:text-base">
           Our mission is to make everyday healthcare easier to reach and easier to manage. Finding
           the right doctor, booking a visit, remembering a prescription, or locating a blood donor
           should not depend on long phone calls or scattered paper records. MediConnect puts these
@@ -149,25 +154,25 @@ export default function About() {
         </p>
       </section>
 
-      <section className="mt-10" aria-labelledby="roles-heading">
-        <h2 id="roles-heading" className="text-2xl font-bold text-heading">
+      <section className="mt-[90px]" aria-labelledby="roles-heading">
+        <h2 id="roles-heading" className="glow-text text-center text-3xl font-bold text-portal-cyan sm:text-[42px] sm:leading-tight">
           What Each Role Can Do
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body/85 sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-portal-pale-2">
           Everyone signs in with their own account and sees a dashboard built for their role.
           Patient and doctor accounts can be created from the registration page; administrator
           accounts are managed by the MediConnect team.
         </p>
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {ROLE_CARDS.map((role) => (
-            <article key={role.title} className="card p-6">
+            <article key={role.title} className="portal-card portal-card-hover p-8">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
+                <div className="portal-icon-tile h-[60px] w-[60px] shrink-0">
                   <role.icon className="h-6 w-6" aria-hidden />
                 </div>
-                <h3 className="text-lg font-bold text-heading">{role.title}</h3>
+                <h3 className="text-lg font-bold text-portal-cyan">{role.title}</h3>
               </div>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-body/90">
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-portal-pale">
                 {role.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -177,44 +182,44 @@ export default function About() {
         </div>
       </section>
 
-      <section className="mt-10" aria-labelledby="values-heading">
-        <h2 id="values-heading" className="text-2xl font-bold text-heading">
+      <section className="mt-[90px]" aria-labelledby="values-heading">
+        <h2 id="values-heading" className="glow-text text-center text-3xl font-bold text-portal-cyan sm:text-[42px] sm:leading-tight">
           Our Values
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {VALUES.map((value) => (
-            <article key={value.title} className="card p-6">
+            <article key={value.title} className="portal-card portal-card-hover p-8">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-table-head text-primary">
+                <div className="portal-icon-tile h-[60px] w-[60px] shrink-0">
                   <value.icon className="h-6 w-6" aria-hidden />
                 </div>
-                <h3 className="text-lg font-bold text-heading">{value.title}</h3>
+                <h3 className="text-lg font-bold text-portal-cyan">{value.title}</h3>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-body/90">{value.text}</p>
+              <p className="mt-3 text-sm leading-relaxed text-portal-pale">{value.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-10 rounded-2xl bg-primary px-6 py-10 text-center text-white sm:px-10" aria-labelledby="about-cta-heading">
-        <h2 id="about-cta-heading" className="text-2xl font-bold sm:text-3xl">
+      <section className="portal-card mt-[90px] px-6 py-14 text-center sm:px-10" aria-labelledby="about-cta-heading">
+        <h2 id="about-cta-heading" className="glow-text text-3xl font-bold text-portal-cyan sm:text-[36px]">
           Join MediConnect
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-portal-pale sm:text-base">
           Create a patient or doctor account and start managing your healthcare from one simple
           dashboard. Have a question first? Send us a message.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             to={getStartedTo}
-            className="inline-flex items-center gap-2 rounded-[0.625rem] bg-white px-5 py-2.5 font-semibold text-heading transition hover:bg-table-head"
+            className="btn-glow min-h-[50px] min-w-[170px]"
           >
             {profile ? 'Go to Your Dashboard' : 'Get Started'}
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-[0.625rem] border border-white/70 px-5 py-2.5 font-semibold text-white transition hover:bg-white/10"
+            className="btn-ghost-cyan min-h-[50px]"
           >
             Contact Us
           </Link>

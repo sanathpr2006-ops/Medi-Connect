@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
   CalendarDays,
@@ -9,64 +9,81 @@ import {
   Droplets,
   FileHeart,
   HeartPulse,
+  Home,
+  Info,
   LayoutDashboard,
+  Mail,
   LogOut,
   Menu,
   Settings,
+  Sparkles,
   Stethoscope,
   UserRound,
   Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { isDemoMode } from '../lib/service';
 import { roleHomePath } from '../lib/domain';
 import { Logo } from './ui';
 
-export function DemoBanner() {
-  if (!isDemoMode) return null;
-  return (
-    <div className="bg-amber-100 px-4 py-2 text-center text-xs font-medium text-amber-900 sm:text-sm">
-      Demo mode — accounts and data are stored in this browser only. Connect Supabase for
-      multi-device accounts (see SUPABASE_SETUP.md).
-    </div>
-  );
-}
-
-/** Header/footer shell for public pages. */
+/** Header/footer shell for public pages — original hospital-portal look. */
 export function PublicLayout() {
   const { profile } = useAuth();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const links = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/#services', label: 'Services' },
-    { to: '/contact', label: 'Contact' },
+    { to: '/', label: 'Home', icon: Home, end: true },
+    { to: '/about', label: 'About', icon: Info },
+    { to: '/#services', label: 'Services', icon: Sparkles },
+    { to: '/contact', label: 'Contact', icon: Mail },
   ];
+  // Login keeps the original light theme; register/forgot sit on flat
+  // deep navy; everything else gets the glowing dark portal surface.
+  const surface =
+    pathname === '/login'
+      ? 'portal-surface-light'
+      : pathname === '/register' || pathname === '/forgot-password'
+        ? 'portal-surface-flat'
+        : 'portal-surface';
+
+  const navLinkClass = ({ isActive }) =>
+    `flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+      isActive
+        ? 'bg-portal-pill text-portal-cyan shadow-[0_0_16px_rgba(53,213,255,0.35)]'
+        : 'text-portal-pale hover:bg-portal-pill hover:text-portal-cyan'
+    }`;
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <DemoBanner />
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
-          <Link to="/" aria-label="MediConnect home" className="shrink-0">
-            <Logo className="h-11 sm:h-14" />
+    <div className="flex min-h-screen flex-col bg-portal-bg">
+      <header className="sticky top-0 z-40 border-b border-portal-cyan/25 bg-portal-header shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+        <div className="mx-auto flex min-h-[90px] max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+          <Link to="/" aria-label="MediConnect home" className="shrink-0 rounded-xl bg-white px-2 py-1">
+            <Logo className="h-11 w-[150px] sm:h-[60px] sm:w-[185px]" />
           </Link>
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-            {links.map((l) => (
-              <Link key={l.label} to={l.to} className="font-semibold text-heading-2 hover:text-primary">
-                {l.label}
-              </Link>
-            ))}
+          <nav className="hidden items-center gap-1.5 md:flex" aria-label="Main">
+            {links.map((l) =>
+              l.to.includes('#') ? (
+                <Link key={l.label} to={l.to} className={navLinkClass({ isActive: false })}>
+                  <l.icon className="h-4 w-4" aria-hidden />
+                  {l.label}
+                </Link>
+              ) : (
+                <NavLink key={l.label} to={l.to} end={l.end} className={navLinkClass}>
+                  <l.icon className="h-4 w-4" aria-hidden />
+                  {l.label}
+                </NavLink>
+              ),
+            )}
             {profile ? (
-              <Link to={roleHomePath(profile.role)} className="btn-primary">
+              <Link to={roleHomePath(profile.role)} className="btn-glow ml-2 px-6! py-2.5! text-sm">
                 My Dashboard
               </Link>
             ) : (
               <>
-                <Link to="/login" className="font-semibold text-heading-2 hover:text-primary">
+                <Link to="/login" className="btn-glow ml-2 px-6! py-2.5! text-sm">
                   Login
                 </Link>
-                <Link to="/register" className="btn-primary">
+                <Link to="/register" className="btn-ghost-cyan px-6! py-2.5! text-sm">
                   Register
                 </Link>
               </>
@@ -74,7 +91,7 @@ export function PublicLayout() {
           </nav>
           <button
             type="button"
-            className="rounded-lg border border-line p-2 text-heading md:hidden"
+            className="rounded-lg border border-portal-cyan/40 p-2 text-portal-cyan md:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -83,36 +100,33 @@ export function PublicLayout() {
           </button>
         </div>
         {open && (
-          <nav className="border-t border-line bg-white px-4 py-3 md:hidden" aria-label="Mobile">
+          <nav className="border-t border-portal-cyan/20 bg-portal-header px-4 py-3 md:hidden" aria-label="Mobile">
             <div className="flex flex-col gap-1">
               {links.map((l) => (
                 <Link
                   key={l.label}
                   to={l.to}
-                  className="rounded-lg px-3 py-2 font-semibold text-heading-2 hover:bg-table-head"
+                  className="flex items-center gap-2 rounded-full px-3.5 py-2.5 font-semibold text-portal-pale hover:bg-portal-pill hover:text-portal-cyan"
                   onClick={() => setOpen(false)}
                 >
+                  <l.icon className="h-4 w-4" aria-hidden />
                   {l.label}
                 </Link>
               ))}
               {profile ? (
                 <Link
                   to={roleHomePath(profile.role)}
-                  className="btn-primary mt-2 text-center"
+                  className="btn-glow mt-2"
                   onClick={() => setOpen(false)}
                 >
                   My Dashboard
                 </Link>
               ) : (
                 <>
-                  <Link
-                    to="/login"
-                    className="rounded-lg px-3 py-2 font-semibold text-heading-2 hover:bg-table-head"
-                    onClick={() => setOpen(false)}
-                  >
+                  <Link to="/login" className="btn-glow mt-2" onClick={() => setOpen(false)}>
                     Login
                   </Link>
-                  <Link to="/register" className="btn-primary mt-2 text-center" onClick={() => setOpen(false)}>
+                  <Link to="/register" className="btn-ghost-cyan mt-2" onClick={() => setOpen(false)}>
                     Register
                   </Link>
                 </>
@@ -121,41 +135,29 @@ export function PublicLayout() {
           </nav>
         )}
       </header>
-      <main className="flex-1">
+      <main className={`flex-1 ${surface}`}>
         <Outlet />
       </main>
-      <footer className="border-t border-line bg-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
-          <div>
-            <Logo className="h-12" />
-            <p className="mt-3 text-sm text-body/80">
-              Connecting Patients, Doctors &amp; Better Healthcare.
-            </p>
-          </div>
-          <nav aria-label="Footer">
-            <h2 className="font-bold text-heading">Quick Links</h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li><Link className="hover:text-primary" to="/">Home</Link></li>
-              <li><Link className="hover:text-primary" to="/about">About Us</Link></li>
-              <li><Link className="hover:text-primary" to="/contact">Contact Us</Link></li>
-              <li><Link className="hover:text-primary" to="/login">Login</Link></li>
-              <li><Link className="hover:text-primary" to="/register">Register</Link></li>
-            </ul>
-          </nav>
-          <div>
-            <h2 className="font-bold text-heading">Services</h2>
-            <ul className="mt-3 space-y-2 text-sm text-body/85">
-              <li>Appointment booking</li>
-              <li>Medical records</li>
-              <li>Blood donor directory</li>
-              <li>Doctor &amp; patient dashboards</li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-line px-4 py-4 text-center text-xs text-body/70">
-          MediConnect — a healthcare management platform. In an emergency, call your local
+      <footer className="border-t border-portal-cyan/20 bg-portal-header px-4 py-6 text-center">
+        <p className="text-sm text-portal-pale-2">© 2026 MediConnect | Patient Healthcare System</p>
+        <p className="mt-1 text-xs text-portal-pale-2/80">
+          Connecting Patients, Doctors &amp; Better Healthcare. In an emergency, call your local
           emergency number.
-        </div>
+        </p>
+        <nav className="mt-3 flex items-center justify-center gap-5 text-sm" aria-label="Footer">
+          <Link className="font-semibold text-portal-pale hover:text-portal-cyan" to="/about">
+            Privacy Policy
+          </Link>
+          <Link className="font-semibold text-portal-pale hover:text-portal-cyan" to="/contact">
+            Terms
+          </Link>
+          <Link className="font-semibold text-portal-pale hover:text-portal-cyan" to="/login">
+            Login
+          </Link>
+          <Link className="font-semibold text-portal-pale hover:text-portal-cyan" to="/register">
+            Register
+          </Link>
+        </nav>
       </footer>
     </div>
   );
@@ -252,7 +254,6 @@ export function DashboardLayout({ children }) {
 
   return (
     <div className="min-h-screen">
-      <DemoBanner />
       <div className="mx-auto flex max-w-[1400px]">
         <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-line bg-white lg:block">
           {sidebar}
