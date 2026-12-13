@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { BadgeIndianRupee, CircleAlert, Clock, RotateCcw } from 'lucide-react';
+import { BadgeIndianRupee, Check, CircleAlert, Clock, RotateCcw, X } from 'lucide-react';
 import { dataService } from '../../lib/service';
 import { useAsync } from '../../lib/useAsync';
 import { useToast, errorMessage } from '../../context/ToastContext';
 import { computeRevenue, formatDate, formatMoney } from '../../lib/domain';
-import { EmptyState, ErrorBanner, Field, Loading, Modal, PageTitle, Pagination, SearchInput, StatCard, StatusBadge, TableWrap, Td, Th, usePagination, } from '../../components/ui';
+import { ConfirmDialog, EmptyState, ErrorBanner, Field, Loading, Modal, PageTitle, Pagination, SearchInput, StatCard, StatusBadge, TableWrap, Td, Th, usePagination, } from '../../components/ui';
 export default function PaymentManagement() {
     const toast = useToast();
     const { data: payments, loading, error, reload } = useAsync(() => dataService.listPayments());
@@ -15,6 +15,34 @@ export default function PaymentManagement() {
     const [editMethod, setEditMethod] = useState('');
     const [editReference, setEditReference] = useState('');
     const [busy, setBusy] = useState(false);
+    const [deciding, setDeciding] = useState(null); // { payment, action: 'approve' | 'reject' }
+    const pendingApprovals = (payments ?? []).filter((p) => p.status === 'PENDING');
+    async function decidePayment() {
+        if (!deciding)
+            return;
+        const { payment, action } = deciding;
+        setBusy(true);
+        try {
+            await dataService.updatePayment(payment.paymentId, action === 'approve'
+                ? {
+                    status: 'PAID',
+                    method: payment.method || 'Approved by admin',
+                    transactionReference: payment.transactionReference || `ADM-${payment.paymentId.slice(0, 8).toUpperCase()}`,
+                }
+                : { status: 'FAILED' });
+            toast.success(action === 'approve'
+                ? `Payment approved: ${formatMoney(payment.amount)} from ${payment.patientName} marked paid.`
+                : `Payment rejected: ${formatMoney(payment.amount)} from ${payment.patientName} marked failed.`);
+            setDeciding(null);
+            reload();
+        }
+        catch (err) {
+            toast.error(errorMessage(err));
+        }
+        finally {
+            setBusy(false);
+        }
+    }
     const filtered = useMemo(() => {
         const all = payments ?? [];
         const q = search.trim().toLowerCase();
@@ -76,6 +104,48 @@ export default function PaymentManagement() {
         <StatCard label="Failed" value={formatMoney(summary.failed)} icon={<CircleAlert className="h-6 w-6" aria-hidden/>}/>
         <StatCard label="Refunded" value={formatMoney(summary.refunded)} icon={<RotateCcw className="h-6 w-6" aria-hidden/>}/>
       </div>
+
+      <section aria-label="Pending payment approvals" className="mt-6 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-5">
+        <h2 className="text-lg font-bold text-heading">
+          Pending Payment Approvals{' '}
+          <span className="ml-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-sm font-semibold text-amber-900">
+            {pendingApprovals.length}
+          </span>
+        </h2>
+        <p className="mt-1 text-sm text-body/75">
+          Approve a pending payment to mark it paid, or reject it to mark it failed. The patient
+          sees the updated status immediately.
+        </p>
+        {pendingApprovals.length === 0 ? (
+          <p className="mt-3 text-sm font-medium text-body/75">No payments waiting for approval.</p>
+        ) : (
+          <ul className="mt-4 divide-y divide-line">
+            {pendingApprovals.map((p) => (
+              <li key={p.paymentId} className="flex flex-wrap items-center gap-3 py-3">
+                <div className="min-w-48 flex-1">
+                  <p className="font-semibold text-heading">{p.patientName}</p>
+                  <p className="text-sm text-body/75">
+                    {p.doctorName} · {formatDate(p.appointmentDate)} ·{' '}
+                    <span className="font-mono text-xs">{p.paymentId.slice(0, 8)}</span>
+                  </p>
+                </div>
+                <p className="text-lg font-bold text-heading">{formatMoney(p.amount)}</p>
+                <StatusBadge status={p.status}/>
+                <div className="flex gap-2">
+                  <button type="button" className="btn-primary px-3 py-1.5 text-sm" disabled={busy}
+                    onClick={() => setDeciding({ payment: p, action: 'approve' })}>
+                    <Check className="h-4 w-4" aria-hidden/> Approve
+                  </button>
+                  <button type="button" className="btn-outline px-3 py-1.5 text-sm text-red-700" disabled={busy}
+                    onClick={() => setDeciding({ payment: p, action: 'reject' })}>
+                    <X className="h-4 w-4" aria-hidden/> Reject
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <div className="mt-6 mb-4 flex flex-wrap items-end gap-3">
         <div className="min-w-56 flex-1">
@@ -160,5 +230,20 @@ export default function PaymentManagement() {
             </div>
           </form>)}
       </Modal>
+
+      <ConfirmDialog
+        open={deciding !== null}
+        title={deciding?.action === 'approve' ? 'Approve this payment?' : 'Reject this payment?'}
+        message={deciding
+          ? deciding.action === 'approve'
+            ? `${formatMoney(deciding.payment.amount)} from ${deciding.payment.patientName} will be marked PAID and counted in revenue. This updates the record only; no money moves.`
+            : `${formatMoney(deciding.payment.amount)} from ${deciding.payment.patientName} will be marked FAILED. The patient will see the rejected status.`
+          : ''}
+        confirmLabel={deciding?.action === 'approve' ? 'Approve Payment' : 'Reject Payment'}
+        busy={busy}
+        onConfirm={decidePayment}
+        danger={deciding?.action === 'reject'}
+        onCancel={() => setDeciding(null)}
+      />
     </div>);
 }
