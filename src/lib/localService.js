@@ -1,5 +1,5 @@
-import { addDaysISO, canTransition, DEFAULT_SLOT_TIMES, filterDonors, isValidEmail, passwordProblems, todayISO, validateBooking, visibleDonorPhone, } from './domain';
-import { hashPassword, newId, randomSalt } from './sha256';
+import { addDaysISO, canTransition, DEFAULT_SLOT_TIMES, filterDonors, isValidEmail, passwordProblems, todayISO, validateBooking, visibleDonorPhone, } from './domain.js';
+import { hashPassword, newId, randomSalt } from './sha256.js';
 const STORAGE_KEY = 'mediconnect.local.v1';
 function publicProfile(p) {
     const { salt: _salt, passwordHash: _hash, ...rest } = p;

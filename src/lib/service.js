@@ -1,5 +1,5 @@
-import { LocalDataService } from './localService';
-import { SupabaseDataService } from './supabaseService';
+import { LocalDataService } from './localService.js';
+import { SupabaseDataService } from './supabaseService.js';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 /**

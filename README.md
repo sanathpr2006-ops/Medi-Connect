@@ -66,6 +66,14 @@ mindmap
       Vercel deployment
 ```
 
+## Dataset
+
+All demo data is visible in the **[dataset/](dataset/)** folder —
+profiles, doctors, appointments, medical records, blood donors, and
+payments as JSON + CSV, generated from the app's real seed by
+`npm run export:dataset` (never hand-typed). See
+[dataset/README.md](dataset/README.md) for row counts and schema.
+
 ## Features by role
 
 ### Patient

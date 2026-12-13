@@ -1,0 +1,57 @@
+[
+  {
+    "donorId": "3c3a136b-b0fd-4dae-8155-3890c5f9d76b",
+    "userId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+    "donorName": "Priya Nair",
+    "bloodGroup": "O+",
+    "phone": "9000000004",
+    "city": "Bengaluru",
+    "isAvailable": true,
+    "contactConsent": true,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "donorId": "eac8a9e6-e95f-4c8d-9dff-70bf1edf9a9b",
+    "userId": null,
+    "donorName": "Imran Sheikh",
+    "bloodGroup": "B+",
+    "phone": "9000000021",
+    "city": "Mangaluru",
+    "isAvailable": true,
+    "contactConsent": true,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "donorId": "8c4bfe24-6590-4e04-b61c-8d860ea9f879",
+    "userId": null,
+    "donorName": "Divya Prasad",
+    "bloodGroup": "A+",
+    "phone": "9000000022",
+    "city": "Bengaluru",
+    "isAvailable": false,
+    "contactConsent": false,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "donorId": "3f01263f-1a42-4898-9150-2e720ddeac2b",
+    "userId": null,
+    "donorName": "Nikhil Rao",
+    "bloodGroup": "AB-",
+    "phone": "9000000023",
+    "city": "Mysuru",
+    "isAvailable": true,
+    "contactConsent": true,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "donorId": "580c9104-0062-43ec-98a0-1acb7911f9f4",
+    "userId": null,
+    "donorName": "Farah Khan",
+    "bloodGroup": "O-",
+    "phone": "9000000024",
+    "city": "Bengaluru",
+    "isAvailable": true,
+    "contactConsent": false,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  }
+]

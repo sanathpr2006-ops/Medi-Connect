@@ -1,0 +1,6 @@
+userId,fullName,email,specialization,qualification,experience,phone,consultationFee,isAvailable,doctorId,isActive,createdAt
+72f453de-a6af-4396-b2cb-6591ba5d2d82,Dr. Ananya Rao,doctor@mediconnect.demo,Cardiology,"MBBS, MD (Cardiology)",12,9000000002,800,true,70df69c8-23aa-4848-86b3-a1f6bafac582,true,2026-12-13T17:46:54.857Z
+,Dr. Vikram Shetty,vikram.shetty@mediconnect.demo,Orthopedics,"MBBS, MS (Orthopedics)",9,9000000012,600,true,99067af2-4ebb-43a0-a7cd-8a64df1bd24d,true,2026-12-13T17:46:54.857Z
+,Dr. Meera Joshi,meera.joshi@mediconnect.demo,Pediatrics,"MBBS, MD (Pediatrics)",7,9000000013,500,true,c000cad5-2626-45b0-8100-e87cec594fa3,true,2026-12-13T17:46:54.857Z
+,Dr. Karthik Menon,karthik.menon@mediconnect.demo,Dermatology,"MBBS, MD (Dermatology)",6,9000000014,550,true,01140b67-4d5f-4a1d-80cb-7a0f63638d74,true,2026-12-13T17:46:54.857Z
+,Dr. Sara Thomas,sara.thomas@mediconnect.demo,General Medicine,"MBBS, MD (Internal Medicine)",10,9000000015,450,false,a2e9ce2d-472b-43d9-9bce-be8aae6640e9,true,2026-12-13T17:46:54.857Z

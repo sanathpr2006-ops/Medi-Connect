@@ -1,0 +1,390 @@
+{
+  "generatedFrom": "src/lib/localService.js seedStore()",
+  "demoData": true,
+  "counts": {
+    "profiles": 5,
+    "doctors": 5,
+    "appointments": 7,
+    "medical_records": 2,
+    "blood_donors": 5,
+    "payments": 7
+  },
+  "profiles": [
+    {
+      "id": "5a96478a-1138-4826-87f5-1dace5dfaa05",
+      "fullName": "MediConnect Admin",
+      "email": "admin@mediconnect.demo",
+      "phone": "9000000001",
+      "role": "ADMIN",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.861Z"
+    },
+    {
+      "id": "72f453de-a6af-4396-b2cb-6591ba5d2d82",
+      "fullName": "Dr. Ananya Rao",
+      "email": "doctor@mediconnect.demo",
+      "phone": "9000000002",
+      "role": "DOCTOR",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.906Z"
+    },
+    {
+      "id": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "fullName": "Rahul Verma",
+      "email": "patient@mediconnect.demo",
+      "phone": "9000000003",
+      "role": "PATIENT",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.934Z"
+    },
+    {
+      "id": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "fullName": "Priya Nair",
+      "email": "priya@example.com",
+      "phone": "9000000004",
+      "role": "PATIENT",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.961Z"
+    },
+    {
+      "id": "e69739c8-5e61-4825-8524-0f3c57445d19",
+      "fullName": "Arun Kumar",
+      "email": "arun@example.com",
+      "phone": "9000000005",
+      "role": "PATIENT",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.987Z"
+    }
+  ],
+  "doctors": [
+    {
+      "userId": "72f453de-a6af-4396-b2cb-6591ba5d2d82",
+      "fullName": "Dr. Ananya Rao",
+      "email": "doctor@mediconnect.demo",
+      "specialization": "Cardiology",
+      "qualification": "MBBS, MD (Cardiology)",
+      "experience": 12,
+      "phone": "9000000002",
+      "consultationFee": 800,
+      "isAvailable": true,
+      "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "userId": null,
+      "fullName": "Dr. Vikram Shetty",
+      "email": "vikram.shetty@mediconnect.demo",
+      "specialization": "Orthopedics",
+      "qualification": "MBBS, MS (Orthopedics)",
+      "experience": 9,
+      "phone": "9000000012",
+      "consultationFee": 600,
+      "isAvailable": true,
+      "doctorId": "99067af2-4ebb-43a0-a7cd-8a64df1bd24d",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "userId": null,
+      "fullName": "Dr. Meera Joshi",
+      "email": "meera.joshi@mediconnect.demo",
+      "specialization": "Pediatrics",
+      "qualification": "MBBS, MD (Pediatrics)",
+      "experience": 7,
+      "phone": "9000000013",
+      "consultationFee": 500,
+      "isAvailable": true,
+      "doctorId": "c000cad5-2626-45b0-8100-e87cec594fa3",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "userId": null,
+      "fullName": "Dr. Karthik Menon",
+      "email": "karthik.menon@mediconnect.demo",
+      "specialization": "Dermatology",
+      "qualification": "MBBS, MD (Dermatology)",
+      "experience": 6,
+      "phone": "9000000014",
+      "consultationFee": 550,
+      "isAvailable": true,
+      "doctorId": "01140b67-4d5f-4a1d-80cb-7a0f63638d74",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "userId": null,
+      "fullName": "Dr. Sara Thomas",
+      "email": "sara.thomas@mediconnect.demo",
+      "specialization": "General Medicine",
+      "qualification": "MBBS, MD (Internal Medicine)",
+      "experience": 10,
+      "phone": "9000000015",
+      "consultationFee": 450,
+      "isAvailable": false,
+      "doctorId": "a2e9ce2d-472b-43d9-9bce-be8aae6640e9",
+      "isActive": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    }
+  ],
+  "appointments": [
+    {
+      "appointmentId": "53ea2af0-0b08-4941-9d3b-4c62877f1a08",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+      "date": "2026-12-13",
+      "time": "10:00",
+      "reason": "Chest discomfort on exertion",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "appointmentId": "e06cf254-e2fe-4928-baca-46988d8eddc6",
+      "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+      "date": "2026-12-13",
+      "time": "11:00",
+      "reason": "Annual heart check-up",
+      "status": "PENDING",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "appointmentId": "a539830f-5737-438e-bc03-c5fd7c13d4aa",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "doctorId": "99067af2-4ebb-43a0-a7cd-8a64df1bd24d",
+      "date": "2026-12-15",
+      "time": "09:30",
+      "reason": "Knee pain after running",
+      "status": "PENDING",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "appointmentId": "1dcb0773-2bd2-4557-8a04-6645a937ec9c",
+      "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+      "doctorId": "c000cad5-2626-45b0-8100-e87cec594fa3",
+      "date": "2026-12-14",
+      "time": "14:00",
+      "reason": "Fever and cough (child)",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "appointmentId": "950d23f9-70b1-46cc-a0aa-a1e329496e3f",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+      "date": "2026-11-29",
+      "time": "10:30",
+      "reason": "Blood pressure review",
+      "status": "COMPLETED",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "appointmentId": "631d57f0-ea15-4c37-b7ef-0403e54f1d07",
+      "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "doctorId": "99067af2-4ebb-43a0-a7cd-8a64df1bd24d",
+      "date": "2026-12-06",
+      "time": "15:00",
+      "reason": "Back pain",
+      "status": "COMPLETED",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "appointmentId": "42c1b816-17c9-4b90-a184-7ae84935dec2",
+      "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+      "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+      "date": "2026-12-10",
+      "time": "09:00",
+      "reason": "Palpitations",
+      "status": "CANCELLED",
+      "createdAt": "2026-12-13T17:46:54.857Z",
+      "updatedAt": "2026-12-13T17:46:54.857Z"
+    }
+  ],
+  "medical_records": [
+    {
+      "recordId": "329e6b2b-7b47-4295-8bb7-7d908f6cf24b",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+      "appointmentId": "950d23f9-70b1-46cc-a0aa-a1e329496e3f",
+      "diagnosis": "Stage 1 hypertension, otherwise stable.",
+      "prescription": "Amlodipine 5mg once daily for 30 days.",
+      "notes": "Low-salt diet, 30 minutes walking daily. Review in 4 weeks.",
+      "recordDate": "2026-11-29",
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "recordId": "0624558f-5238-47b3-9ca0-43b974ea5c6d",
+      "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "doctorId": "99067af2-4ebb-43a0-a7cd-8a64df1bd24d",
+      "appointmentId": "631d57f0-ea15-4c37-b7ef-0403e54f1d07",
+      "diagnosis": "Mechanical lower back pain.",
+      "prescription": "Physiotherapy twice a week; paracetamol as needed.",
+      "notes": "Avoid heavy lifting for two weeks.",
+      "recordDate": "2026-12-06",
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    }
+  ],
+  "blood_donors": [
+    {
+      "donorId": "3c3a136b-b0fd-4dae-8155-3890c5f9d76b",
+      "userId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "donorName": "Priya Nair",
+      "bloodGroup": "O+",
+      "phone": "9000000004",
+      "city": "Bengaluru",
+      "isAvailable": true,
+      "contactConsent": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "donorId": "eac8a9e6-e95f-4c8d-9dff-70bf1edf9a9b",
+      "userId": null,
+      "donorName": "Imran Sheikh",
+      "bloodGroup": "B+",
+      "phone": "9000000021",
+      "city": "Mangaluru",
+      "isAvailable": true,
+      "contactConsent": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "donorId": "8c4bfe24-6590-4e04-b61c-8d860ea9f879",
+      "userId": null,
+      "donorName": "Divya Prasad",
+      "bloodGroup": "A+",
+      "phone": "9000000022",
+      "city": "Bengaluru",
+      "isAvailable": false,
+      "contactConsent": false,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "donorId": "3f01263f-1a42-4898-9150-2e720ddeac2b",
+      "userId": null,
+      "donorName": "Nikhil Rao",
+      "bloodGroup": "AB-",
+      "phone": "9000000023",
+      "city": "Mysuru",
+      "isAvailable": true,
+      "contactConsent": true,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "donorId": "580c9104-0062-43ec-98a0-1acb7911f9f4",
+      "userId": null,
+      "donorName": "Farah Khan",
+      "bloodGroup": "O-",
+      "phone": "9000000024",
+      "city": "Bengaluru",
+      "isAvailable": true,
+      "contactConsent": false,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    }
+  ],
+  "payments": [
+    {
+      "paymentId": "e4324b3d-4ec9-4370-a5b6-baa88927486c",
+      "appointmentId": "53ea2af0-0b08-4941-9d3b-4c62877f1a08",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "amount": 800,
+      "status": "PAID",
+      "method": "UPI (recorded manually)",
+      "transactionReference": "DEMO-53EA2AF0",
+      "paidAt": "2026-12-13T17:46:54.857Z",
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "paymentId": "0421bf97-1a07-40e3-9cf8-5a7212778214",
+      "appointmentId": "e06cf254-e2fe-4928-baca-46988d8eddc6",
+      "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "amount": 800,
+      "status": "PENDING",
+      "method": "",
+      "transactionReference": "",
+      "paidAt": null,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "paymentId": "d5a114bf-5d63-42e4-b4b1-bc9d178d0990",
+      "appointmentId": "a539830f-5737-438e-bc03-c5fd7c13d4aa",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "amount": 600,
+      "status": "PENDING",
+      "method": "",
+      "transactionReference": "",
+      "paidAt": null,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "paymentId": "b336f4e0-bb4c-47c4-9f8f-06ce21d4e0ee",
+      "appointmentId": "1dcb0773-2bd2-4557-8a04-6645a937ec9c",
+      "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+      "amount": 500,
+      "status": "PAID",
+      "method": "UPI (recorded manually)",
+      "transactionReference": "DEMO-1DCB0773",
+      "paidAt": "2026-12-13T17:46:54.857Z",
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "paymentId": "43e5581b-4485-4646-8f89-26b7fb5d7109",
+      "appointmentId": "950d23f9-70b1-46cc-a0aa-a1e329496e3f",
+      "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+      "amount": 800,
+      "status": "PAID",
+      "method": "UPI (recorded manually)",
+      "transactionReference": "DEMO-950D23F9",
+      "paidAt": "2026-12-13T17:46:54.857Z",
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "paymentId": "5554e4cc-f3bc-49cb-a1b9-a09a7551f816",
+      "appointmentId": "631d57f0-ea15-4c37-b7ef-0403e54f1d07",
+      "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+      "amount": 600,
+      "status": "PAID",
+      "method": "UPI (recorded manually)",
+      "transactionReference": "DEMO-631D57F0",
+      "paidAt": "2026-12-13T17:46:54.857Z",
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    },
+    {
+      "paymentId": "151a07cd-613f-49e7-8cee-85e5ba78d4fd",
+      "appointmentId": "42c1b816-17c9-4b90-a184-7ae84935dec2",
+      "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+      "amount": 800,
+      "status": "REFUNDED",
+      "method": "",
+      "transactionReference": "",
+      "paidAt": null,
+      "createdAt": "2026-12-13T17:46:54.857Z"
+    }
+  ],
+  "settings": {
+    "appName": "MediConnect",
+    "contactEmail": "support@mediconnect.example",
+    "contactPhone": "+91 90000 00000",
+    "address": "MediConnect, Karnataka, India",
+    "slotTimes": [
+      "09:00",
+      "09:30",
+      "10:00",
+      "10:30",
+      "11:00",
+      "11:30",
+      "14:00",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "paymentId": "e4324b3d-4ec9-4370-a5b6-baa88927486c",
+    "appointmentId": "53ea2af0-0b08-4941-9d3b-4c62877f1a08",
+    "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "amount": 800,
+    "status": "PAID",
+    "method": "UPI (recorded manually)",
+    "transactionReference": "DEMO-53EA2AF0",
+    "paidAt": "2026-12-13T17:46:54.857Z",
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "paymentId": "0421bf97-1a07-40e3-9cf8-5a7212778214",
+    "appointmentId": "e06cf254-e2fe-4928-baca-46988d8eddc6",
+    "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+    "amount": 800,
+    "status": "PENDING",
+    "method": "",
+    "transactionReference": "",
+    "paidAt": null,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "paymentId": "d5a114bf-5d63-42e4-b4b1-bc9d178d0990",
+    "appointmentId": "a539830f-5737-438e-bc03-c5fd7c13d4aa",
+    "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "amount": 600,
+    "status": "PENDING",
+    "method": "",
+    "transactionReference": "",
+    "paidAt": null,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "paymentId": "b336f4e0-bb4c-47c4-9f8f-06ce21d4e0ee",
+    "appointmentId": "1dcb0773-2bd2-4557-8a04-6645a937ec9c",
+    "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+    "amount": 500,
+    "status": "PAID",
+    "method": "UPI (recorded manually)",
+    "transactionReference": "DEMO-1DCB0773",
+    "paidAt": "2026-12-13T17:46:54.857Z",
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "paymentId": "43e5581b-4485-4646-8f89-26b7fb5d7109",
+    "appointmentId": "950d23f9-70b1-46cc-a0aa-a1e329496e3f",
+    "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "amount": 800,
+    "status": "PAID",
+    "method": "UPI (recorded manually)",
+    "transactionReference": "DEMO-950D23F9",
+    "paidAt": "2026-12-13T17:46:54.857Z",
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "paymentId": "5554e4cc-f3bc-49cb-a1b9-a09a7551f816",
+    "appointmentId": "631d57f0-ea15-4c37-b7ef-0403e54f1d07",
+    "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+    "amount": 600,
+    "status": "PAID",
+    "method": "UPI (recorded manually)",
+    "transactionReference": "DEMO-631D57F0",
+    "paidAt": "2026-12-13T17:46:54.857Z",
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "paymentId": "151a07cd-613f-49e7-8cee-85e5ba78d4fd",
+    "appointmentId": "42c1b816-17c9-4b90-a184-7ae84935dec2",
+    "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+    "amount": 800,
+    "status": "REFUNDED",
+    "method": "",
+    "transactionReference": "",
+    "paidAt": null,
+    "createdAt": "2026-12-13T17:46:54.857Z"
+  }
+]

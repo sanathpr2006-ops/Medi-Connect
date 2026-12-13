@@ -1,0 +1,6 @@
+donorId,userId,donorName,bloodGroup,phone,city,isAvailable,contactConsent,createdAt
+3c3a136b-b0fd-4dae-8155-3890c5f9d76b,53294e79-8368-4e19-81ac-d2727ab7502c,Priya Nair,O+,9000000004,Bengaluru,true,true,2026-12-13T17:46:54.857Z
+eac8a9e6-e95f-4c8d-9dff-70bf1edf9a9b,,Imran Sheikh,B+,9000000021,Mangaluru,true,true,2026-12-13T17:46:54.857Z
+8c4bfe24-6590-4e04-b61c-8d860ea9f879,,Divya Prasad,A+,9000000022,Bengaluru,false,false,2026-12-13T17:46:54.857Z
+3f01263f-1a42-4898-9150-2e720ddeac2b,,Nikhil Rao,AB-,9000000023,Mysuru,true,true,2026-12-13T17:46:54.857Z
+580c9104-0062-43ec-98a0-1acb7911f9f4,,Farah Khan,O-,9000000024,Bengaluru,true,false,2026-12-13T17:46:54.857Z

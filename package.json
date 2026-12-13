@@ -27,7 +27,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "export:dataset": "node scripts/export-dataset.mjs"
   },
   "type": "module",
   "version": "1.0.0"

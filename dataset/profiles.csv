@@ -1,0 +1,6 @@
+id,fullName,email,phone,role,isActive,createdAt
+5a96478a-1138-4826-87f5-1dace5dfaa05,MediConnect Admin,admin@mediconnect.demo,9000000001,ADMIN,true,2026-12-13T17:46:54.861Z
+72f453de-a6af-4396-b2cb-6591ba5d2d82,Dr. Ananya Rao,doctor@mediconnect.demo,9000000002,DOCTOR,true,2026-12-13T17:46:54.906Z
+3c835662-87ba-4ea1-aba2-cd17aa8d70a5,Rahul Verma,patient@mediconnect.demo,9000000003,PATIENT,true,2026-12-13T17:46:54.934Z
+53294e79-8368-4e19-81ac-d2727ab7502c,Priya Nair,priya@example.com,9000000004,PATIENT,true,2026-12-13T17:46:54.961Z
+e69739c8-5e61-4825-8524-0f3c57445d19,Arun Kumar,arun@example.com,9000000005,PATIENT,true,2026-12-13T17:46:54.987Z

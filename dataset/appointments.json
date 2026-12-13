@@ -1,0 +1,79 @@
+[
+  {
+    "appointmentId": "53ea2af0-0b08-4941-9d3b-4c62877f1a08",
+    "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+    "date": "2026-12-13",
+    "time": "10:00",
+    "reason": "Chest discomfort on exertion",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "appointmentId": "e06cf254-e2fe-4928-baca-46988d8eddc6",
+    "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+    "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+    "date": "2026-12-13",
+    "time": "11:00",
+    "reason": "Annual heart check-up",
+    "status": "PENDING",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "appointmentId": "a539830f-5737-438e-bc03-c5fd7c13d4aa",
+    "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "doctorId": "99067af2-4ebb-43a0-a7cd-8a64df1bd24d",
+    "date": "2026-12-15",
+    "time": "09:30",
+    "reason": "Knee pain after running",
+    "status": "PENDING",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "appointmentId": "1dcb0773-2bd2-4557-8a04-6645a937ec9c",
+    "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+    "doctorId": "c000cad5-2626-45b0-8100-e87cec594fa3",
+    "date": "2026-12-14",
+    "time": "14:00",
+    "reason": "Fever and cough (child)",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "appointmentId": "950d23f9-70b1-46cc-a0aa-a1e329496e3f",
+    "patientId": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+    "date": "2026-11-29",
+    "time": "10:30",
+    "reason": "Blood pressure review",
+    "status": "COMPLETED",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "appointmentId": "631d57f0-ea15-4c37-b7ef-0403e54f1d07",
+    "patientId": "53294e79-8368-4e19-81ac-d2727ab7502c",
+    "doctorId": "99067af2-4ebb-43a0-a7cd-8a64df1bd24d",
+    "date": "2026-12-06",
+    "time": "15:00",
+    "reason": "Back pain",
+    "status": "COMPLETED",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  },
+  {
+    "appointmentId": "42c1b816-17c9-4b90-a184-7ae84935dec2",
+    "patientId": "e69739c8-5e61-4825-8524-0f3c57445d19",
+    "doctorId": "70df69c8-23aa-4848-86b3-a1f6bafac582",
+    "date": "2026-12-10",
+    "time": "09:00",
+    "reason": "Palpitations",
+    "status": "CANCELLED",
+    "createdAt": "2026-12-13T17:46:54.857Z",
+    "updatedAt": "2026-12-13T17:46:54.857Z"
+  }
+]

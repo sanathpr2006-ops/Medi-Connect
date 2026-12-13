@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { canTransition, DEFAULT_SLOT_TIMES, filterDonors, isValidEmail, passwordProblems, todayISO, validateBooking, } from './domain';
+import { canTransition, DEFAULT_SLOT_TIMES, filterDonors, isValidEmail, passwordProblems, todayISO, validateBooking, } from './domain.js';
 function str(row, key) {
     const v = row[key];
     return typeof v === 'string' ? v : v == null ? '' : String(v);

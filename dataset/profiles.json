@@ -1,0 +1,47 @@
+[
+  {
+    "id": "5a96478a-1138-4826-87f5-1dace5dfaa05",
+    "fullName": "MediConnect Admin",
+    "email": "admin@mediconnect.demo",
+    "phone": "9000000001",
+    "role": "ADMIN",
+    "isActive": true,
+    "createdAt": "2026-12-13T17:46:54.861Z"
+  },
+  {
+    "id": "72f453de-a6af-4396-b2cb-6591ba5d2d82",
+    "fullName": "Dr. Ananya Rao",
+    "email": "doctor@mediconnect.demo",
+    "phone": "9000000002",
+    "role": "DOCTOR",
+    "isActive": true,
+    "createdAt": "2026-12-13T17:46:54.906Z"
+  },
+  {
+    "id": "3c835662-87ba-4ea1-aba2-cd17aa8d70a5",
+    "fullName": "Rahul Verma",
+    "email": "patient@mediconnect.demo",
+    "phone": "9000000003",
+    "role": "PATIENT",
+    "isActive": true,
+    "createdAt": "2026-12-13T17:46:54.934Z"
+  },
+  {
+    "id": "53294e79-8368-4e19-81ac-d2727ab7502c",
+    "fullName": "Priya Nair",
+    "email": "priya@example.com",
+    "phone": "9000000004",
+    "role": "PATIENT",
+    "isActive": true,
+    "createdAt": "2026-12-13T17:46:54.961Z"
+  },
+  {
+    "id": "e69739c8-5e61-4825-8524-0f3c57445d19",
+    "fullName": "Arun Kumar",
+    "email": "arun@example.com",
+    "phone": "9000000005",
+    "role": "PATIENT",
+    "isActive": true,
+    "createdAt": "2026-12-13T17:46:54.987Z"
+  }
+]

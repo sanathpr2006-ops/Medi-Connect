@@ -1,0 +1,3 @@
+recordId,patientId,doctorId,appointmentId,diagnosis,prescription,notes,recordDate,createdAt
+329e6b2b-7b47-4295-8bb7-7d908f6cf24b,3c835662-87ba-4ea1-aba2-cd17aa8d70a5,70df69c8-23aa-4848-86b3-a1f6bafac582,950d23f9-70b1-46cc-a0aa-a1e329496e3f,"Stage 1 hypertension, otherwise stable.",Amlodipine 5mg once daily for 30 days.,"Low-salt diet, 30 minutes walking daily. Review in 4 weeks.",2026-11-29,2026-12-13T17:46:54.857Z
+0624558f-5238-47b3-9ca0-43b974ea5c6d,53294e79-8368-4e19-81ac-d2727ab7502c,99067af2-4ebb-43a0-a7cd-8a64df1bd24d,631d57f0-ea15-4c37-b7ef-0403e54f1d07,Mechanical lower back pain.,Physiotherapy twice a week; paracetamol as needed.,Avoid heavy lifting for two weeks.,2026-12-06,2026-12-13T17:46:54.857Z
