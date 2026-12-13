@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-app-bg: #e4f3ff;
+  --color-card: #ffffff;
+  --color-primary: #0788cc;
+  --color-primary-dark: #087fc1;
+  --color-heading: #124b75;
+  --color-heading-2: #173b59;
+  --color-line: #cce8fa;
+  --color-table-head: #e2f3ff;
+  --color-muted: #6689a5;
+  --color-body: #2c4a63;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(18, 75, 117, 0.06);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 0.625rem;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--color-heading);
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-table-head);
+}
+.btn-outline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  padding: 0.55rem 0.8rem;
+  background: #fff;
+  color: var(--color-heading-2);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(7, 136, 204, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

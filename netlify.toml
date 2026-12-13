@@ -1,0 +1,20 @@
+# MediConnect on Netlify (alternative to Vercel).
+# The AI assistant calls same-origin /api/nvidia and /api/token;
+# these rewrites route them to the Netlify Functions twins of the
+# Vercel serverless functions in api/.
+# Server-side env vars (Site settings -> Environment variables):
+#   NVIDIA_API_KEY   (required for AI answers; never VITE_*)
+#   AI_TOKEN_SECRET  (optional, >= 16 chars; enables app tokens)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/nvidia"
+  to = "/.netlify/functions/nvidia"
+  status = 200
+
+[[redirects]]
+  from = "/api/token"
+  to = "/.netlify/functions/token"
+  status = 200
