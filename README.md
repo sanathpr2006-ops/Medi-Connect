@@ -337,3 +337,5 @@ is how demo mode and Supabase mode share the exact same UI.
   `reminder_logs` table is reserved for a possible future feature.
 - **Demo mode is not secure storage.** Browser-local accounts are for
   demonstration only — never enter real patient data in demo mode.
+
+Ready.
