@@ -1,0 +1,23 @@
+[package]
+name = "mediconnect-core"
+version = "1.0.0"
+edition = "2021"
+description = "MediConnect core engine: appointment slot logic, blood donor matching, revenue/statistics aggregation, status transitions and input validation. Compiled to WebAssembly and called from the JavaScript frontend, with a pure-JS fallback."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+# wasm-opt (binaryen) is optional size optimization; disabling it keeps
+# the build working without downloading binaryen.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
