@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Loader2, Search } from 'lucide-react';
+import { LOGO_SRC } from '../assets/logo';
 
 /** The user's exact MediConnect logo. Never distorted: object-contain. */
 export function Logo({ className = 'h-12' }) {
   const width = /(^|\s)w-/.test(className) ? '' : 'w-auto';
   return (
     <img
-      src="/mediconnect-logo.jpg"
+      src={LOGO_SRC}
       alt="MediConnect logo"
       className={`${className} ${width} object-contain`}
     />

@@ -121,7 +121,7 @@ export default function SystemSettings() {
           <h2 className="mb-3 font-semibold text-heading">Logo</h2>
           <Logo className="h-16" />
           <p className="mt-3 text-sm text-body/75">
-            The logo is served from <code className="font-mono text-xs">public/mediconnect-logo.jpg</code>.
+            The MediConnect logo is embedded in the app and shown across the portal.
             To change it, replace that file in the project and redeploy.
           </p>
         </div>

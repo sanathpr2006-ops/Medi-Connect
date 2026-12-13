@@ -16,6 +16,7 @@
  * maximize, Escape closes and returns focus to the toggle.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LOGO_SRC } from '../assets/logo';
 import { GripVertical, Maximize2, Minimize2, Send, Sparkles, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { dataService } from '../lib/service';
@@ -206,7 +207,7 @@ export default function Chatbot() {
           >
             <GripVertical className="h-5 w-5 shrink-0 text-portal-pale-2/70" aria-hidden="true" />
             <img
-              src="/mediconnect-logo.jpg"
+              src={LOGO_SRC}
               alt=""
               className="h-8 w-auto max-w-[110px] shrink-0 rounded bg-white px-1 object-contain"
             />
