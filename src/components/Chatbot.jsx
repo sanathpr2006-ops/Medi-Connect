@@ -35,7 +35,8 @@ function renderBold(text) {
 }
 
 function clampPosition(x, y, width, height) {
-  const margin = 8;
+  // Full roaming: the panel/button may travel to every screen edge.
+  const margin = 0;
   const maxX = Math.max(margin, window.innerWidth - width - margin);
   const maxY = Math.max(margin, window.innerHeight - height - margin);
   return {
@@ -51,6 +52,8 @@ export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [maximized, setMaximized] = useState(false);
   const [pos, setPos] = useState(null);
+  const [togglePos, setTogglePos] = useState(null);
+  const toggleDragRef = useRef(null);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
@@ -108,17 +111,58 @@ export default function Chatbot() {
       w: rect.width,
       h: rect.height,
     };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // Track on the window so the panel roams the full screen even
+    // when the pointer moves faster than the header.
+    const move = (ev) => {
+      const d = dragRef.current;
+      if (!d) return;
+      setPos(clampPosition(ev.clientX - d.dx, ev.clientY - d.dy, d.w, d.h));
+    };
+    const up = () => {
+      dragRef.current = null;
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   };
 
-  const onDragMove = (e) => {
-    const d = dragRef.current;
-    if (!d) return;
-    setPos(clampPosition(e.clientX - d.dx, e.clientY - d.dy, d.w, d.h));
-  };
+  const onDragMove = () => {};
+  const onDragEnd = () => {};
 
-  const onDragEnd = () => {
-    dragRef.current = null;
+  // The round bot button itself also roams: drag it anywhere, a plain
+  // tap/click (no real movement) still opens/closes the assistant.
+  const onTogglePointerDown = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleDragRef.current = {
+      dx: e.clientX - rect.left,
+      dy: e.clientY - rect.top,
+      startX: e.clientX,
+      startY: e.clientY,
+      moved: false,
+    };
+    const move = (ev) => {
+      const d = toggleDragRef.current;
+      if (!d) return;
+      if (Math.abs(ev.clientX - d.startX) + Math.abs(ev.clientY - d.startY) > 6) {
+        d.moved = true;
+        setTogglePos(clampPosition(ev.clientX - d.dx, ev.clientY - d.dy, 56, 56));
+      }
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      // Keep `moved` readable by the click handler that fires next.
+      setTimeout(() => {
+        toggleDragRef.current = null;
+      }, 0);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   };
 
   const ask = useCallback(
@@ -175,10 +219,16 @@ export default function Chatbot() {
       <button
         ref={toggleRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (toggleDragRef.current?.moved) return;
+          setOpen((v) => !v);
+        }}
+        onPointerDown={onTogglePointerDown}
         aria-label={open ? 'Close MediConnect Assistant chatbot' : 'Open MediConnect Assistant chatbot'}
         aria-expanded={open}
-        className="fixed right-4 bottom-4 z-[90] flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#3fdafa,#63eae6)] text-[#06283d] shadow-[0_0_26px_rgba(53,213,255,0.55)] transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-portal-cyan focus:ring-offset-2 focus:ring-offset-portal-bg md:right-6 md:bottom-6"
+        title="Drag me anywhere · Click to open the assistant"
+        style={togglePos ? { left: togglePos.x, top: togglePos.y, right: 'auto', bottom: 'auto' } : undefined}
+        className="fixed right-4 bottom-4 z-[90] flex h-14 w-14 touch-none cursor-grab items-center justify-center rounded-full active:cursor-grabbing bg-[linear-gradient(135deg,#3fdafa,#63eae6)] text-[#06283d] shadow-[0_0_26px_rgba(53,213,255,0.55)] transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-portal-cyan focus:ring-offset-2 focus:ring-offset-portal-bg md:right-6 md:bottom-6"
       >
         {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Sparkles className="h-6 w-6" aria-hidden="true" />}
       </button>

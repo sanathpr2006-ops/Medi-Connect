@@ -11,6 +11,61 @@ medical records and payments; doctors manage their schedule and write
 records for their patients; admins oversee doctors, appointments,
 payments, blood donors, and site settings.
 
+## Project mind map
+
+```mermaid
+mindmap
+  root((MediConnect))
+    Patient
+      Register and login
+      Book appointment
+        Doctor and specialization
+        Date and time slot
+        Rust slot engine
+      My appointments
+      Medical records
+      Blood donors
+        Register as donor
+        Search by group and city
+        Rust donor matching
+      Profile
+    Doctor
+      Dashboard
+        Today appointments
+        Pending and completed
+      Confirm or reject
+      Patient details
+      Write medical records
+      Profile and availability
+    Admin
+      Dashboard statistics
+      Patient management
+      Doctor management
+      Appointment management
+      Payment management
+      Revenue reports
+        Rust stats aggregation
+      Blood donor management
+      System settings
+    AI Assistant
+      Ask anything
+      Data answers exact
+      General answers AI
+      NVIDIA Nemotron
+      Role privacy
+    Technology
+      JavaScript 81 percent
+        React and Vite
+        Tailwind CSS
+      Rust 11 percent
+        WebAssembly core
+        Slots donors stats
+      Supabase
+        PostgreSQL
+        Auth and RLS
+      Vercel deployment
+```
+
 ## Features by role
 
 ### Patient

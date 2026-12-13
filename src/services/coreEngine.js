@@ -35,7 +35,8 @@ async function loadWasm() {
   wasmReady = (async () => {
     try {
       const mod = await import('../wasm/mediconnect_core.js');
-      await mod.default();
+      const { wasmBytes } = await import('../wasm/mediconnect_core_wasm.js');
+      await mod.default({ module_or_path: wasmBytes() });
       engineKind = 'rust-wasm';
       return mod;
     } catch {
