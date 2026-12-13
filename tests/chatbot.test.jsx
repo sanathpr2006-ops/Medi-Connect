@@ -4,12 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDataService } from '../src/lib/localService';
 import { dataService } from '../src/lib/service';
 import { answerDataQuestion, classifyQuestion } from '../src/services/chatbot';
+import { buildAssistantPrompt } from '../src/services/aiPrompts';
 import { callAi } from '../src/services/aiClient';
 import { AuthProvider } from '../src/context/AuthContext';
 import Chatbot from '../src/components/Chatbot';
 
-// The AI backend is mocked: general questions must reach callAi,
-// MediConnect data questions must never do so. No live AI in tests.
+// The AI backend is mocked: healthcare/website questions must reach
+// callAi; MediConnect data questions and clearly unrelated questions
+// must never do so. No live AI in tests.
 vi.mock('../src/services/aiClient.js', () => ({ callAi: vi.fn() }));
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -107,16 +109,18 @@ describe('chatbot data engine (seeded demo store)', () => {
     expect(text).not.toContain('₹');
   });
 
-  it('public: data questions prompt to sign in, general questions route to AI', async () => {
+  it('public: data questions prompt to sign in, health questions route to AI, unrelated refused', async () => {
     const { text } = await answerDataQuestion({
       question: 'My appointments',
       profile: null,
       service,
     });
     expect(text).toContain('sign in');
-    expect(classifyQuestion('How to make roti?', null).route).toBe('general');
+    expect(classifyQuestion('How to make roti?', null).route).toBe('refused');
     expect(classifyQuestion('What is hypertension?', null).route).toBe('general');
-    expect(classifyQuestion('Explain photosynthesis', null).route).toBe('general');
+    expect(classifyQuestion('Explain photosynthesis', null).route).toBe('refused');
+    expect(classifyQuestion('What are symptoms of diabetes?', null).route).toBe('general');
+    expect(classifyQuestion('What services does MediConnect offer?', null).route).toBe('general');
   });
 
   it('unmatched data-referencing question stays on engine fallback', async () => {
@@ -207,26 +211,31 @@ describe('chatbot UI', () => {
     expect(container.textContent).not.toContain('AI-generated');
   });
 
-  it('general question routes to AI with label, bold rendered, zero personal data in prompt', async () => {
+  it('health question routes to AI with label, bold rendered, scoped grounded prompt, zero personal data', async () => {
     vi.mocked(callAi).mockResolvedValue({
       ok: true,
-      text: '1. **Make Dough:** mix flour and water.',
+      text: '**Hypertension** means high blood pressure. This is general information, not medical advice — please consult your doctor.',
     });
     await renderOpenChat();
-    typeAndSend('How to make roti?');
-    await vi.waitFor(() => expect(container.textContent).toContain('Make Dough:'));
+    typeAndSend('What is hypertension?');
+    await vi.waitFor(() => expect(container.textContent).toContain('high blood pressure'));
     expect(container.textContent).toContain('AI-generated');
     expect(container.textContent).not.toContain('**');
     const strong = [...container.querySelectorAll('strong')].find(
-      (s) => s.textContent === 'Make Dough:',
+      (s) => s.textContent === 'Hypertension',
     );
     expect(strong).toBeTruthy();
     expect(callAi).toHaveBeenCalledTimes(1);
     const prompt = vi.mocked(callAi).mock.calls[0][0].input;
-    expect(prompt).toContain('How to make roti?');
+    expect(prompt).toContain('What is hypertension?');
+    // Scope restriction + public grounding (doctor list) present...
+    expect(prompt).toContain('Scope (strict)');
+    expect(prompt).toContain('Dr. Ananya Rao');
+    expect(prompt).toContain('Cardiology');
+    // ...but zero personal/medical data about the signed-in patient.
     expect(prompt).not.toContain('Rahul');
     expect(prompt).not.toContain('patient@mediconnect.demo');
-    expect(prompt).not.toContain('hypertension');
+    expect(prompt).not.toContain('Stage 1');
     expect(prompt).toContain('not medical advice');
   });
 
@@ -242,11 +251,11 @@ describe('chatbot UI', () => {
     vi.mocked(callAi).mockResolvedValue({
       ok: false,
       error:
-        'AI is not set up yet. The server has no AI key configured, so I cannot answer general questions right now. MediConnect data questions (your appointments, doctors, donors) still work.',
+        'AI is not set up yet. The server has no AI key configured, so I cannot answer health and website questions right now. MediConnect data questions (your appointments, doctors, donors) still work.',
       code: 'AI_NOT_CONFIGURED',
     });
     await renderOpenChat();
-    typeAndSend('How to make roti?');
+    typeAndSend('What is hypertension?');
     await vi.waitFor(() => expect(container.textContent).toContain('AI is not set up yet'));
     expect(container.textContent).not.toContain('AI-generated');
     expect(container.textContent).not.toContain('Thinking…');
@@ -273,11 +282,150 @@ describe('chatbot UI', () => {
     expect(container.querySelector('[role="dialog"]')).toBeFalsy();
   });
 
-  it('public visitor: general question works, data question prompts sign-in', async () => {
+  it('public visitor: data question prompts sign-in, unrelated question refused without AI', async () => {
     await dataService.logout();
     await renderOpenChat(null);
     typeAndSend('My appointments');
     await vi.waitFor(() => expect(container.textContent).toContain('sign in'));
     expect(callAi).not.toHaveBeenCalled();
+  });
+
+  it('unrelated question is refused in chat without any AI call', async () => {
+    await renderOpenChat();
+    typeAndSend('How to make roti?');
+    await vi.waitFor(() =>
+      expect(container.textContent).toContain('only help with healthcare and this MediConnect website'),
+    );
+    expect(callAi).not.toHaveBeenCalled();
+    expect(container.textContent).not.toContain('AI-generated');
+  });
+});
+
+describe('patient report by name + AI scope', () => {
+  let service;
+  beforeEach(() => {
+    localStorage.clear();
+    service = new LocalDataService();
+    vi.mocked(callAi).mockReset();
+  });
+
+  async function ask(email, password, question) {
+    const profile = await service.login(email, password);
+    return answerDataQuestion({ question, profile, service });
+  }
+
+  it('admin: "Rahul report" is exact', async () => {
+    const { text } = await ask('admin@mediconnect.demo', 'Admin@9480', 'Rahul report');
+    expect(text).toContain('Report — Rahul Verma');
+    expect(text).toContain('Appointments: 3 total · 2 upcoming · 1 completed · 0 cancelled');
+    expect(text).toContain('Latest appointment:');
+    expect(text).toContain('Dr. Vikram Shetty');
+    expect(text).toContain('PENDING');
+    expect(text).toContain('Medical records: 1');
+    expect(text).toContain('Stage 1 hypertension');
+    expect(text).toContain('Payments: paid ₹1,600 · 1 pending (₹600)');
+  });
+
+  it('admin: "report of Priya Nair" full-name form is exact', async () => {
+    const { text } = await ask('admin@mediconnect.demo', 'Admin@9480', 'Report of Priya Nair');
+    expect(text).toContain('Report — Priya Nair');
+    expect(text).toContain('Appointments: 2 total · 1 upcoming · 1 completed · 0 cancelled');
+    expect(text).toContain('Mechanical lower back pain');
+    expect(text).toContain('Payments: paid ₹600 · 1 pending (₹800)');
+  });
+
+  it('admin: unknown name is honest, offers count, dumps no patient list', async () => {
+    const { text } = await ask('admin@mediconnect.demo', 'Admin@9480', 'Akshith report');
+    expect(text).toContain('No patient named "Akshith" found');
+    expect(text).toContain('3 patients registered');
+    expect(text).not.toContain('Rahul Verma');
+    expect(text).not.toContain('Priya Nair');
+  });
+
+  it('doctor: assigned patient report works ("show Arun")', async () => {
+    const { text } = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'Show Arun');
+    expect(text).toContain('Report — Arun Kumar');
+    expect(text).toContain('Appointments: 2 total · 1 upcoming · 0 completed · 1 cancelled');
+    expect(text).toContain('Medical records: 0');
+  });
+
+  it('doctor: non-assigned patient report is blocked with no data', async () => {
+    await service.register({
+      fullName: 'New Patient',
+      email: 'new@example.com',
+      password: 'Patient@9480',
+      phone: '9000000099',
+      role: 'PATIENT',
+    });
+    const { text } = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'New report');
+    expect(text).toContain('not under your care');
+    expect(text).not.toContain('Appointments:');
+    expect(text).not.toContain('₹');
+  });
+
+  it('doctor: unknown name is honest', async () => {
+    const { text } = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'Akshith report');
+    expect(text).toContain('No patient named "Akshith" found');
+  });
+
+  it('patient: own name report works, another name blocked without confirming existence', async () => {
+    const own = await ask('patient@mediconnect.demo', 'Patient@9480', 'Rahul report');
+    expect(own.text).toContain('Report — Rahul Verma');
+    const other = await ask('patient@mediconnect.demo', 'Patient@9480', 'Priya report');
+    expect(other.text).toContain('only share your own');
+    expect(other.text).not.toContain('back pain');
+    expect(other.text).not.toContain('₹');
+    const ghost = await ask('patient@mediconnect.demo', 'Patient@9480', 'Akshith report');
+    // Same redirect whether or not that person exists: no confirmation.
+    expect(ghost.text).toBe(other.text);
+  });
+
+  it('"my report" works for patient, doctor and admin', async () => {
+    const patient = await ask('patient@mediconnect.demo', 'Patient@9480', 'My report');
+    expect(patient.text).toContain('Report — Rahul Verma');
+    expect(patient.text).toContain('Appointments: 3 total');
+    const doctor = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'My report');
+    expect(doctor.text).toContain('Dr. Ananya Rao');
+    expect(doctor.text).toContain('2 today');
+    expect(doctor.text).toContain('Patients under your care: 3');
+    const admin = await ask('admin@mediconnect.demo', 'Admin@9480', 'My report');
+    expect(admin.text).toContain('MediConnect platform');
+    expect(admin.text).toContain('Patients: 3');
+    expect(admin.text).toContain('₹2,700');
+  });
+
+  it('signed-out: report prompts sign-in', async () => {
+    const { text } = await answerDataQuestion({ question: 'Rahul report', profile: null, service });
+    expect(text).toContain('sign in');
+    expect(text).not.toContain('hypertension');
+  });
+
+  it('scope: unrelated questions refused deterministically, health/website route to AI', async () => {
+    for (const q of ['How to make roti?', 'Best movie this year?', 'Write my essay homework', 'Explain photosynthesis']) {
+      expect(classifyQuestion(q, null).route).toBe('refused');
+    }
+    for (const q of [
+      'What is hypertension?',
+      'What are symptoms of diabetes?',
+      'Is paracetamol safe in pregnancy?',
+      'Which specialization treats knee pain?',
+    ]) {
+      expect(classifyQuestion(q, null).route).toBe('general');
+    }
+    const { text } = await answerDataQuestion({ question: 'How to make roti?', profile: null, service });
+    expect(text).toContain('only help with healthcare and this MediConnect website');
+    expect(callAi).not.toHaveBeenCalled();
+  });
+
+  it('prompt: scope restriction + public grounding, no patient data', () => {
+    const prompt = buildAssistantPrompt('Which doctor treats heart problems?', {
+      doctors: [{ fullName: 'Dr. Ananya Rao', specialization: 'Cardiology', consultationFee: 800 }],
+    });
+    expect(prompt).toContain('Scope (strict)');
+    expect(prompt).toContain('politely refuse');
+    expect(prompt).toContain('Dr. Ananya Rao — Cardiology — consultation fee ₹800');
+    expect(prompt).toContain('Blood Donor Directory');
+    expect(prompt).not.toContain('Rahul');
+    expect(prompt).not.toContain('Priya');
   });
 });

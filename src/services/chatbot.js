@@ -8,10 +8,15 @@
  *    patients only ever see their own data, doctors only their
  *    assigned patients, admin gets aggregates. Blocked questions get
  *    a redirect with NO numbers leaked.
- * 2. Clearly GENERAL questions are routed to the real AI by the
- *    component (services/aiClient.js) with a prompt containing zero
- *    personal/medical data (services/aiPrompts.js), labelled
- *    "AI-generated" in the UI.
+ * 2. HEALTHCARE / WEBSITE general questions are routed to the real
+ *    AI by the component (services/aiClient.js) with a prompt
+ *    containing zero personal/medical data (services/aiPrompts.js),
+ *    labelled "AI-generated" in the UI. The AI is scoped to
+ *    healthcare/hospitality and this MediConnect website only;
+ *    clearly unrelated questions (recipes, movies, homework, ...)
+ *    get a deterministic in-chat refusal and never reach the AI.
+ *    Patient reports by name ("Rahul report", "report of Priya")
+ *    are answered exactly here, with role privacy enforced.
  * 3. Data-referencing questions the engine cannot match get an
  *    honest engine fallback — they are NEVER sent to the AI, so
  *    account data can never leak into an AI prompt by accident.
@@ -54,41 +59,42 @@ function byDateTimeAsc(list) {
 /** Role-aware suggestion chips shown in the panel. */
 export function chatSuggestionsFor(profile) {
   if (!profile) {
-    return ['How do I book an appointment?', 'What is hypertension?', 'How to make roti?'];
+    return ['How do I book an appointment?', 'What is hypertension?', 'Which doctors are available?'];
   }
   if (profile.role === 'DOCTOR') {
     return [
       'My appointments today',
       'Pending appointments',
       'My patients',
-      'Explain photosynthesis',
+      'My report',
     ];
   }
   if (profile.role === 'ADMIN') {
-    return ['Total revenue', 'How many patients and doctors?', 'Pending payments', 'How to make roti?'];
+    return ['Total revenue', 'How many patients and doctors?', 'Pending payments', 'My report'];
   }
   return [
     'My next appointment',
-    'My appointments',
+    'My report',
     'Which doctors are available?',
     'Find O+ blood donors',
-    'How to make roti?',
+    'What is hypertension?',
   ];
 }
 
 /** Opening message, aware of who is signed in. */
 export function greetingFor(profile) {
+  const scope = 'Ask about appointments, doctors, blood donors, or health topics.';
   if (!profile) {
-    return 'Hello! I am the MediConnect Assistant. Ask me any general question, or sign in and ask about your appointments, doctors and blood donors.';
+    return `Hello! I am the MediConnect Assistant. ${scope} Sign in to ask about your own appointments and records.`;
   }
   const first = profile.fullName.replace(/^Dr\.\s*/i, '').split(' ')[0];
   if (profile.role === 'DOCTOR') {
-    return `Hello Dr. ${first}! Ask about your appointments today, pending appointments or your patients — or ask any general question.`;
+    return `Hello Dr. ${first}! Ask about your appointments today, pending appointments, your patients, or a patient report by name. ${scope}`;
   }
   if (profile.role === 'ADMIN') {
-    return `Hello ${first}! Ask about total revenue, patient/doctor counts or pending payments — or ask any general question.`;
+    return `Hello ${first}! Ask about total revenue, patient/doctor counts, pending payments, or a patient report by name. ${scope}`;
   }
-  return `Hello ${first}! Ask about your appointments, medical records, available doctors or blood donors — or ask any general question, like "how to make roti?".`;
+  return `Hello ${first}! Ask about your appointments, medical records, available doctors or blood donors — or say "my report". ${scope}`;
 }
 
 const SPECIALIZATION_STEMS = [
@@ -134,6 +140,71 @@ function cityIn(question) {
   return city;
 }
 
+
+// ---- Patient report by name + AI scope ------------------------------------
+
+// Words that are never a patient name in report patterns.
+const NON_NAME_WORDS = new Set([
+  'my', 'the', 'a', 'an', 'pending', 'upcoming', 'today', 'tomorrow',
+  'next', 'all', 'total', 'medical', 'blood', 'available', 'which',
+  'how', 'what', 'when', 'where', 'who', 'why', 'show', 'list', 'find',
+  'doctor', 'doctors', 'patient', 'patients', 'admin', 'revenue',
+  'payment', 'payments', 'appointment', 'appointments', 'record',
+  'records', 'report', 'details', 'please', 'me', 'give', 'get',
+]);
+
+function cleanName(candidate) {
+  const name = String(candidate ?? '')
+    .replace(/[?.!,]+$/g, '')
+    .replace(/'s$/i, '')
+    .trim();
+  if (!name || name.length > 60) return null;
+  const words = name.split(/\s+/);
+  if (words.length > 4) return null;
+  if (!words.every((w) => /^[a-z][a-z.'-]*$/i.test(w))) return null;
+  if (words.some((w) => NON_NAME_WORDS.has(w.toLowerCase()))) return null;
+  return name;
+}
+
+/**
+ * Extract a patient name from report-style questions:
+ * "Akshith report", "report of Akshith", "Akshith details",
+ * "show Akshith", "Akshith appointments/records/payments".
+ * Returns the name as typed, or null when it is not a report question.
+ */
+export function reportNameIn(question) {
+  const q = String(question ?? '').trim().replace(/\?+$/, '');
+  const patterns = [
+    /^(?:show|give|get|fetch|open|display)\s+(?:me\s+)?(?:the\s+)?(.+?)(?:'s)?\s+(?:report|details|appointments?|records?|payments?)$/i,
+    /^(?:report|details)\s+(?:of|for)\s+(.+)$/i,
+    /^(?:show|give|get|fetch|open|display)?\s*(?:the\s+)?(?:medical\s+)?(?:appointments?|records?|payments?)\s+(?:of|for)\s+(.+)$/i,
+    /^(.+?)(?:'s)?\s+(?:report|details)$/i,
+    /^(.+?)(?:'s)?\s+(?:appointments?|records?|payments?)$/i,
+    /^(?:show|display)\s+(.+)$/i,
+  ];
+  for (const pattern of patterns) {
+    const match = q.match(pattern);
+    if (match) {
+      const name = cleanName(match[1]);
+      if (name) return name;
+    }
+  }
+  return null;
+}
+
+// Healthcare / hospitality / this-website vocabulary: questions with
+// these words are in scope for the AI (when not data questions).
+const HEALTH_SCOPE =
+  /health|hospital|clinic|doctor|nurse|patient|medicine|medical|symptom|fever|pain|disease|infection|allergy|asthma|diabetes|hypertension|blood pressure|heart|kidney|liver|cancer|surgery|treatment|therapy|vaccine|vaccination|pregnan|diet|nutrition|vitamin|insurance|pharmacy|tablet|dose|dosage|prescription|diagnosis|ambulance|emergency|first aid|mental health|anxiety|depression|sleep|exercise|yoga|blood|donor|appointment|booking|consultation|specialist|ward|icu|discharge|admission|visiting hours|lab test|scan|x-ray|mri|check-?up|mediconnect|portal|website|login|register|sign in|account|slot|reschedule|cancel|refund|fee|billing/i;
+
+// Clearly unrelated topics: refused deterministically, no AI call,
+// so quota is saved and scope is guaranteed.
+const OUT_OF_SCOPE =
+  /\broti\b|recipe|cooking|cook\b|movie|film|song|music|cricket|football|soccer|game|gaming|homework|essay|poem|poetry|story|joke|photosynthesis|javascript|python|programming|coding|home ?work|translate|weather|news|stock market|bitcoin|crypto|hotel|flight|travel|train ticket|shopping|fashion|astrology|horoscope|lottery|algebra|geometry|calculus|trigonometry/i;
+
+export const OUT_OF_SCOPE_TEXT =
+  'I can only help with healthcare and this MediConnect website — appointments, doctors, blood donors, medical records, payments, and general health topics. Please ask me something in that area.';
+
 /**
  * Classify a question.
  * @returns {{ route: 'data'|'general'|'fallback', intent: string|null, filter?: string }}
@@ -146,11 +217,26 @@ export function classifyQuestion(question, profile, memory = {}) {
   if (/^(hi|hello|hey|namaste)\b/.test(q) || q === 'help' || /what can you do/.test(q)) {
     return { route: 'data', intent: 'greeting' };
   }
-  if (/how (do|to) (i )?(book|register|sign up|login|log in|sign in)/.test(q) || /how does mediconnect work/.test(q)) {
+  if (
+    /how (do|to) (i )?(book|register|sign up|login|log in|sign in)/.test(q) ||
+    /how does (mediconnect|booking|it) work/.test(q) ||
+    /how (does|do) (booking|appointments?) work/.test(q)
+  ) {
     return { route: 'data', intent: 'howto' };
   }
 
   const role = profile?.role ?? null;
+
+  // Patient report by name ("Akshith report", "report of Priya",
+  // "show Rahul", "Priya appointments") and "my report". Privacy is
+  // enforced when answering; classification only spots the pattern.
+  if (/\bmy report\b/.test(q) || q === 'report' || q === 'my details') {
+    return { route: 'data', intent: 'my-report' };
+  }
+  const reportName = reportNameIn(raw);
+  if (reportName) {
+    return { route: 'data', intent: 'patient-report', name: reportName };
+  }
 
   // Privacy-blocked intents are still data route: the engine answers
   // with a redirect and leaks nothing; they never reach the AI.
@@ -162,7 +248,6 @@ export function classifyQuestion(question, profile, memory = {}) {
   }
   if (
     /(another|other) patient/.test(q) ||
-    /(appointments?|records?|prescriptions?) of [a-z]/.test(q) ||
     /patient'?s (appointments?|records?|details)/.test(q)
   ) {
     if (role !== 'ADMIN') return { route: 'data', intent: 'blocked', filter: 'other-patient' };
@@ -214,6 +299,13 @@ export function classifyQuestion(question, profile, memory = {}) {
     }
   }
 
+  // Scope: healthcare/hospitality + this website only. Clearly
+  // unrelated questions are refused here without an AI call; when
+  // unsure (no unrelated keyword), the strict AI prompt decides.
+  if (OUT_OF_SCOPE.test(q) && !HEALTH_SCOPE.test(q)) {
+    return { route: 'refused', intent: 'out-of-scope' };
+  }
+
   // Data-referencing but unmatched: engine fallback, never AI.
   if (
     /\bmy\b/.test(q) ||
@@ -228,7 +320,7 @@ export function classifyQuestion(question, profile, memory = {}) {
 
 function fallbackText(profile) {
   if (!profile) {
-    return 'I could not match that to MediConnect data. Sign in to ask about your appointments, records, doctors and donors — or ask any general question.';
+    return 'I could not match that to MediConnect data. Sign in to ask about your appointments, records, doctors and donors — or ask a health or website question.';
   }
   const examples =
     profile.role === 'ADMIN'
@@ -236,7 +328,7 @@ function fallbackText(profile) {
       : profile.role === 'DOCTOR'
         ? '"my appointments today", "pending appointments", "my patients"'
         : '"my next appointment", "my appointments", "which doctors are available?", "find O+ blood donors"';
-  return `I could not match that to your MediConnect data, so I have not guessed. Try: ${examples} — or ask any general question.`;
+  return `I could not match that to your MediConnect data, so I have not guessed. Try: ${examples} — or ask a health or website question.`;
 }
 
 function blockedText(filter, profile) {
@@ -285,6 +377,58 @@ function filterAppointments(list, filterText) {
   return { list: byDateTimeAsc(out), label };
 }
 
+
+/** Match a typed name to a patient: full name first, then first name. */
+function matchPatient(patients, name) {
+  const wanted = name.trim().toLowerCase();
+  const exact = patients.filter((p) => p.fullName.toLowerCase() === wanted);
+  if (exact.length === 1) return { patient: exact[0] };
+  if (exact.length > 1) return { ambiguous: true };
+  const byFirst = patients.filter(
+    (p) => p.fullName.toLowerCase().split(/\s+/)[0] === wanted,
+  );
+  if (byFirst.length === 1) return { patient: byFirst[0] };
+  if (byFirst.length > 1) return { ambiguous: true };
+  return {};
+}
+
+/** Exact patient report from the data layer. Caller enforces privacy. */
+async function patientReportText(patient, service) {
+  const [appointments, records, payments] = await Promise.all([
+    service.listAppointments({ patientId: patient.id }),
+    service.listRecords({ patientId: patient.id }),
+    service.listPayments({ patientId: patient.id }),
+  ]);
+  const today = todayISO();
+  const upcoming = appointments.filter((a) => a.date >= today && ACTIVE.includes(a.status));
+  const completed = appointments.filter((a) => a.status === 'COMPLETED');
+  const cancelled = appointments.filter((a) => a.status === 'CANCELLED');
+  const latest = byDateTimeAsc(appointments).at(-1);
+  const latestRecord = records[0]; // listRecords is newest-first
+  const summary = computeRevenue(payments);
+  const pendingCount = payments.filter((pay) => pay.status === 'PENDING').length;
+  const lines = [
+    `Report — ${patient.fullName}`,
+    `Appointments: ${appointments.length} total · ${upcoming.length} upcoming · ${completed.length} completed · ${cancelled.length} cancelled`,
+  ];
+  if (latest) {
+    lines.push(
+      `Latest appointment: ${fmtDate(latest.date)} at ${latest.time} — ${latest.doctorName}${latest.specialization ? ` (${latest.specialization})` : ''} — ${latest.status}`,
+    );
+  } else {
+    lines.push('Latest appointment: none booked yet');
+  }
+  lines.push(
+    latestRecord
+      ? `Medical records: ${records.length} · Latest diagnosis: ${latestRecord.diagnosis}`
+      : `Medical records: ${records.length}`,
+  );
+  lines.push(
+    `Payments: paid ${fmtMoney(summary.collected)} · ${pendingCount} pending${summary.pending ? ` (${fmtMoney(summary.pending)})` : ''}`,
+  );
+  return lines.join('\n');
+}
+
 /**
  * Answer a data/fallback question from the data layer.
  * @param {{ question: string, profile: object|null, service: object, memory?: object }} args
@@ -298,6 +442,9 @@ export async function answerDataQuestion({ question, profile, service, memory = 
   if (classified.route === 'fallback') {
     return { text: fallbackText(profile), memory };
   }
+  if (classified.route === 'refused') {
+    return { text: OUT_OF_SCOPE_TEXT, memory };
+  }
   if (classified.intent === 'greeting') {
     return { text: greetingFor(profile), memory };
   }
@@ -310,7 +457,7 @@ export async function answerDataQuestion({ question, profile, service, memory = 
   }
   if (!profile) {
     return {
-      text: 'That is MediConnect account data. Please sign in first — then I can answer about your own appointments, records, doctors and donors. General questions work without signing in.',
+      text: 'That is MediConnect account data. Please sign in first — then I can answer about your own appointments, records, doctors and donors. Health and website questions work without signing in.',
       memory,
     };
   }
@@ -319,6 +466,79 @@ export async function answerDataQuestion({ question, profile, service, memory = 
   }
 
   switch (classified.intent) {
+    case 'my-report': {
+      if (profile.role === 'PATIENT') {
+        return { text: await patientReportText(profile, service), memory: keep('patient-report') };
+      }
+      if (profile.role === 'DOCTOR') {
+        const doctor = await service.getDoctorByUserId(profile.id);
+        if (!doctor) return { text: 'Your doctor profile is not linked yet, so I cannot build your report. Please contact the admin.', memory };
+        const [appointments, patients] = await Promise.all([
+          service.listAppointments({ doctorId: doctor.doctorId }),
+          service.patientsForDoctor(doctor.doctorId),
+        ]);
+        const today = todayISO();
+        const todayCount = appointments.filter((a) => a.date === today).length;
+        const pending = appointments.filter((a) => a.status === 'PENDING').length;
+        const upcoming = appointments.filter((a) => a.date >= today && ACTIVE.includes(a.status)).length;
+        return {
+          text: `Report — ${profile.fullName} (${doctor.specialization})\nAppointments: ${appointments.length} total · ${todayCount} today · ${pending} pending approval · ${upcoming} upcoming\nPatients under your care: ${patients.length}`,
+          memory: keep('patient-report'),
+        };
+      }
+      const [patients, doctors, appointments, payments] = await Promise.all([
+        service.listProfiles('PATIENT'),
+        service.listDoctors(),
+        service.listAppointments(),
+        service.listPayments(),
+      ]);
+      const summary = computeRevenue(payments);
+      return {
+        text: `Report — MediConnect platform\nPatients: ${patients.length} · Doctors: ${doctors.length} · Appointments: ${appointments.length}\nCollected revenue (paid only): ${fmtMoney(summary.collected)} · Pending: ${fmtMoney(summary.pending)}`,
+        memory: keep('patient-report'),
+      };
+    }
+    case 'patient-report': {
+      const name = classified.name;
+      if (profile.role === 'PATIENT') {
+        // Own report only. Never look up or confirm anyone else.
+        const own = matchPatient([profile], name);
+        if (own.patient) {
+          return { text: await patientReportText(profile, service), memory: keep('patient-report') };
+        }
+        return {
+          text: 'I can only share your own MediConnect report — other patients\' details are private. Say "my report" for yours.',
+          memory,
+        };
+      }
+      const patients = await service.listProfiles('PATIENT');
+      const found = matchPatient(patients, name);
+      if (found.ambiguous) {
+        return { text: `More than one patient matches "${name}". Please give the full name.`, memory };
+      }
+      if (!found.patient) {
+        return {
+          text:
+            profile.role === 'ADMIN'
+              ? `No patient named "${name}" found. There are ${patients.length} patients registered — try the full name as registered.`
+              : `No patient named "${name}" found.`,
+          memory,
+        };
+      }
+      if (profile.role === 'DOCTOR') {
+        const doctor = await service.getDoctorByUserId(profile.id);
+        if (!doctor) return { text: 'Your doctor profile is not linked yet. Please contact the admin.', memory };
+        const assigned = await service.patientsForDoctor(doctor.doctorId);
+        const isAssigned = assigned.some((entry) => entry.profile.id === found.patient.id);
+        if (!isAssigned) {
+          return {
+            text: 'That patient is not under your care, so I cannot share their report. I can report on your own patients — try "my patients".',
+            memory,
+          };
+        }
+      }
+      return { text: await patientReportText(found.patient, service), memory: keep('patient-report') };
+    }
     case 'next-appointment': {
       const { list, who, noDoctorProfile } = await appointmentsFor(profile, service);
       if (noDoctorProfile) return { text: 'Your doctor profile is not linked yet, so I cannot see your schedule. Please contact the admin.', memory };

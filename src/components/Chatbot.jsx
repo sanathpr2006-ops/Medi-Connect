@@ -2,13 +2,15 @@
  * MediConnect Assistant chatbot.
  *
  * Hybrid routing (services/chatbot.js): MediConnect data questions
- * are answered exactly from the data layer, scoped to the signed-in
- * user; clearly general questions go to the real AI via
- * services/aiClient.js with zero personal/medical data in the
- * prompt and are labelled "AI-generated"; data-referencing
- * questions the engine cannot match stay on the engine fallback and
- * are never sent to the AI. Available on public pages too — data
- * questions there prompt to sign in.
+ * (including patient reports by name) are answered exactly from the
+ * data layer, scoped to the signed-in user; healthcare/website
+ * questions go to the real AI via services/aiClient.js with a
+ * scoped prompt grounded in public website facts only — zero
+ * personal/medical data — and are labelled "AI-generated";
+ * clearly unrelated questions get a deterministic refusal, and
+ * data-referencing questions the engine cannot match stay on the
+ * engine fallback and are never sent to the AI. Available on
+ * public pages too — data questions there prompt to sign in.
  *
  * Panel behaviour: large
  * default size, draggable by header (header buttons stay clickable —
@@ -175,9 +177,16 @@ export default function Chatbot() {
       try {
         const classified = classifyQuestion(question, profile, memoryRef.current);
         if (classified.route === 'general') {
-          // General question: real AI, standalone, zero personal or
-          // medical data in the prompt, labelled in the UI.
-          const result = await callAi({ input: buildAssistantPrompt(question) });
+          // Healthcare/website question: real AI, scoped prompt
+          // grounded with PUBLIC website facts + the public doctor
+          // list only — zero personal or medical data, labelled.
+          let doctors = [];
+          try {
+            doctors = await dataService.listDoctors({ activeOnly: true });
+          } catch {
+            doctors = [];
+          }
+          const result = await callAi({ input: buildAssistantPrompt(question, { doctors }) });
           setMessages((prev) => [
             ...prev,
             result.ok
@@ -263,7 +272,7 @@ export default function Chatbot() {
             />
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-bold text-white">MediConnect Assistant</h2>
-              <p className="text-xs text-portal-pale-2">Ask anything — data answers are exact, general answers are AI</p>
+              <p className="text-xs text-portal-pale-2">Ask about appointments, doctors, blood donors, or health topics</p>
             </div>
             <button
               type="button"
@@ -352,7 +361,7 @@ export default function Chatbot() {
               value={input}
               disabled={pending}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything…"
+              placeholder="Ask about appointments, doctors, health…"
               autoComplete="off"
               className="input-dark min-w-0 flex-1"
             />

@@ -171,7 +171,7 @@ async function attemptAiCall(doFetch, input, timeoutMs, appToken) {
         result: {
           ok: false,
           error:
-            'AI is not set up yet. The server has no AI key configured, so I cannot answer general questions right now. MediConnect data questions (your appointments, doctors, donors) still work.',
+            'AI is not set up yet. The server has no AI key configured, so I cannot answer health and website questions right now. MediConnect data questions (your appointments, doctors, donors) still work.',
           code: 'AI_NOT_CONFIGURED',
         },
       };

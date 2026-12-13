@@ -48,7 +48,7 @@ mindmap
       Blood donor management
       System settings
     AI Assistant
-      Ask anything
+      Healthcare and website scope
       Data answers exact
       General answers AI
       NVIDIA Nemotron
@@ -178,7 +178,8 @@ verification checklist — are in **[SUPABASE_SETUP.md](SUPABASE_SETUP.md)**.
 
 ## AI assistant (MediConnect Assistant)
 
-A floating chatbot (bottom-right, on every page) answers **anything**:
+A floating chatbot (bottom-right, on every page) is scoped to
+**healthcare/hospitality and this MediConnect website only**:
 
 - **MediConnect data questions** — "my next appointment", "which
   doctors are available?", "find O+ blood donors in Bengaluru",
@@ -187,14 +188,28 @@ A floating chatbot (bottom-right, on every page) answers **anything**:
   (`src/services/chatbot.js`), scoped to the signed-in user: patients
   only see their own data, doctors only their assigned patients,
   admin aggregates only. These work in demo mode too, with no AI key.
-- **General questions** — "how to make roti?", "what is
-  hypertension?", anything — go to a real AI (NVIDIA Nemotron via the
-  serverless proxy in `api/nvidia.js`) with **zero personal or
-  medical data** in the prompt, and replies are labelled
+- **Patient report by name** — "Akshith report", "report of Priya",
+  "show Rahul", "Priya appointments", or "my report" — returns exact
+  appointment counts (total/upcoming/completed/cancelled), the latest
+  appointment, medical-record count with latest diagnosis, and a
+  payments summary. Admins can report any patient; doctors only
+  patients under their care; patients only themselves (asking about
+  anyone else gets a privacy redirect that does not confirm whether
+  that person exists). Unknown names get an honest "not found".
+- **Healthcare / website questions** — "what is hypertension?",
+  "which specialization treats knee pain?", "how does booking
+  work?" — go to a real AI (NVIDIA Nemotron via the serverless proxy
+  in `api/nvidia.js`) with a strict scope prompt grounded in
+  **public website facts only** (platform services, how
+  booking/login/doctor approval works, and the current public doctor
+  list with specializations and fees). **Zero personal or medical
+  data** is ever put in the prompt, and replies are labelled
   **AI-generated**. Health answers carry a "not medical advice"
   disclaimer; emergencies are directed to emergency services first.
-- Data questions the engine cannot match get an honest fallback and
-  are **never** sent to the AI.
+- **Unrelated questions** — recipes, movies, homework, coding, etc.
+  — are politely refused in chat without an AI call. Data questions
+  the engine cannot match get an honest fallback and are **never**
+  sent to the AI.
 
 ### Enabling the AI (one manual step)
 
