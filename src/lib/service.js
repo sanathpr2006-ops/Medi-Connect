@@ -12,7 +12,7 @@ export const dataService = supabaseUrl && supabaseAnonKey
     : new LocalDataService();
 export const isDemoMode = dataService.mode === 'local';
 export const DEMO_ACCOUNTS = [
-    { role: 'Admin', email: 'admin@mediconnect.demo', password: 'Admin@123' },
-    { role: 'Doctor', email: 'doctor@mediconnect.demo', password: 'Doctor@123' },
-    { role: 'Patient', email: 'patient@mediconnect.demo', password: 'Patient@123' },
+    { role: 'Admin', email: 'admin@mediconnect.demo', password: 'Admin@9480' },
+    { role: 'Doctor', email: 'doctor@mediconnect.demo', password: 'Doctor@9480' },
+    { role: 'Patient', email: 'patient@mediconnect.demo', password: 'Patient@9480' },
 ];

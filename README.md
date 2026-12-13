@@ -149,9 +149,9 @@ Seeded demo accounts (demo mode only):
 
 | Role    | Email                    | Password    |
 |---------|--------------------------|-------------|
-| Admin   | `admin@mediconnect.demo`   | `Admin@123`   |
-| Doctor  | `doctor@mediconnect.demo`  | `Doctor@123`  |
-| Patient | `patient@mediconnect.demo` | `Patient@123` |
+| Admin   | `admin@mediconnect.demo`   | `Admin@9480`   |
+| Doctor  | `doctor@mediconnect.demo`  | `Doctor@9480`  |
+| Patient | `patient@mediconnect.demo` | `Patient@9480` |
 
 > Honesty note: these are browser-local demo accounts over seeded sample
 > data, not real accounts on a server. They exist so anyone can explore

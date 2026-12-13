@@ -80,7 +80,11 @@ export function PublicLayout() {
               </Link>
             ) : (
               <>
-                <Link to="/login" className="btn-glow ml-2 px-6! py-2.5! text-sm">
+                <Link to="/login?as=doctor" className="btn-ghost-cyan ml-2 px-6! py-2.5! text-sm">
+                  <Stethoscope className="h-4 w-4" aria-hidden />
+                  Doctor
+                </Link>
+                <Link to="/login" className="btn-glow px-6! py-2.5! text-sm">
                   Login
                 </Link>
                 <Link to="/register" className="btn-ghost-cyan px-6! py-2.5! text-sm">
@@ -123,6 +127,10 @@ export function PublicLayout() {
                 </Link>
               ) : (
                 <>
+                  <Link to="/login?as=doctor" className="btn-ghost-cyan mt-2" onClick={() => setOpen(false)}>
+                    <Stethoscope className="h-4 w-4" aria-hidden />
+                    Doctor Login
+                  </Link>
                   <Link to="/login" className="btn-glow mt-2" onClick={() => setOpen(false)}>
                     Login
                   </Link>

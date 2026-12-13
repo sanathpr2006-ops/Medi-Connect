@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { errorMessage, useToast } from '../../context/ToastContext';
@@ -11,8 +11,11 @@ export default function Login() {
   const { profile, loading: authLoading, login } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  // Front-page Doctor button lands here: /login?as=doctor
+  const doctorMode = searchParams.get('as') === 'doctor';
 
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(() => (doctorMode && isDemoMode ? 'doctor@mediconnect.demo' : ''));
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -22,9 +25,12 @@ export default function Login() {
   // Already signed in: go straight to the right dashboard.
   useEffect(() => {
     if (!authLoading && profile) {
-      navigate(roleHomePath(profile.role), { replace: true });
+      navigate(
+        doctorMode && profile.role === 'DOCTOR' ? '/doctor/appointments' : roleHomePath(profile.role),
+        { replace: true },
+      );
     }
-  }, [authLoading, profile, navigate]);
+  }, [authLoading, profile, navigate, doctorMode]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -41,7 +47,10 @@ export default function Login() {
     try {
       const signedIn = await login(email.trim(), password);
       toast.success(`Welcome back, ${signedIn.fullName}.`);
-      navigate(roleHomePath(signedIn.role), { replace: true });
+      navigate(
+        doctorMode && signedIn.role === 'DOCTOR' ? '/doctor/appointments' : roleHomePath(signedIn.role),
+        { replace: true },
+      );
     } catch (err) {
       setFormError(errorMessage(err));
     } finally {
@@ -70,12 +79,14 @@ export default function Login() {
         <div className="flex justify-center">
           <Logo className="h-[60px] w-[180px]" />
         </div>
-        <h1 className="mt-5 text-center text-[28px] font-bold text-[#1769aa]">Welcome Back</h1>
+        <h1 className="mt-5 text-center text-[28px] font-bold text-[#1769aa]">{doctorMode ? 'Doctor Login' : 'Welcome Back'}</h1>
         <p className="mt-1 text-center text-sm text-slate-500">
           Connecting Patients, Doctors &amp; Better Healthcare.
         </p>
         <p className="mt-2 text-center text-sm text-slate-500">
-          Sign in with the email and password you registered with.
+          {doctorMode
+            ? 'Sign in to approve and manage patient appointments.'
+            : 'Sign in with the email and password you registered with.'}
         </p>
 
         {formError && (

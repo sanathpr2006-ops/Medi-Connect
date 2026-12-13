@@ -22,11 +22,11 @@ function makeAccount(fullName, email, phone, role, password) {
 function seedStore() {
     const today = todayISO();
     const now = new Date().toISOString();
-    const admin = makeAccount('MediConnect Admin', 'admin@mediconnect.demo', '9000000001', 'ADMIN', 'Admin@123');
-    const doctorUser = makeAccount('Dr. Ananya Rao', 'doctor@mediconnect.demo', '9000000002', 'DOCTOR', 'Doctor@123');
-    const patientUser = makeAccount('Rahul Verma', 'patient@mediconnect.demo', '9000000003', 'PATIENT', 'Patient@123');
-    const patient2 = makeAccount('Priya Nair', 'priya@example.com', '9000000004', 'PATIENT', 'Patient@123');
-    const patient3 = makeAccount('Arun Kumar', 'arun@example.com', '9000000005', 'PATIENT', 'Patient@123');
+    const admin = makeAccount('MediConnect Admin', 'admin@mediconnect.demo', '9000000001', 'ADMIN', 'Admin@9480');
+    const doctorUser = makeAccount('Dr. Ananya Rao', 'doctor@mediconnect.demo', '9000000002', 'DOCTOR', 'Doctor@9480');
+    const patientUser = makeAccount('Rahul Verma', 'patient@mediconnect.demo', '9000000003', 'PATIENT', 'Patient@9480');
+    const patient2 = makeAccount('Priya Nair', 'priya@example.com', '9000000004', 'PATIENT', 'Patient@9480');
+    const patient3 = makeAccount('Arun Kumar', 'arun@example.com', '9000000005', 'PATIENT', 'Patient@9480');
     const doctorDefs = [
         {
             userId: doctorUser.id,
@@ -164,7 +164,7 @@ function seedStore() {
         createdAt: now,
     }));
     return {
-        version: 1,
+        version: 2,
         profiles: [admin, doctorUser, patientUser, patient2, patient3],
         doctors,
         appointments,
@@ -193,8 +193,32 @@ export class LocalDataService {
             const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw);
-                if (parsed.version === 1)
+                if (parsed.version === 2)
                     return parsed;
+                if (parsed.version === 1) {
+                    // Demo passwords changed (Admin@9480 / Doctor@9480 /
+                    // Patient@9480): refresh the seeded demo accounts in
+                    // place so the new passwords work in browsers that
+                    // already stored the old seed. Registered accounts
+                    // and all other data are untouched.
+                    const demoPasswords = {
+                        'admin@mediconnect.demo': 'Admin@9480',
+                        'doctor@mediconnect.demo': 'Doctor@9480',
+                        'patient@mediconnect.demo': 'Patient@9480',
+                        'priya@example.com': 'Patient@9480',
+                        'arun@example.com': 'Patient@9480',
+                    };
+                    for (const profile of parsed.profiles ?? []) {
+                        const password = demoPasswords[profile.email];
+                        if (password) {
+                            profile.salt = randomSalt();
+                            profile.passwordHash = hashPassword(profile.salt, password);
+                        }
+                    }
+                    parsed.version = 2;
+                    this.persist(parsed);
+                    return parsed;
+                }
             }
         }
         catch {

@@ -151,6 +151,10 @@ export default function Landing() {
             >
               Explore Services
             </button>
+            <Link to="/login?as=doctor" className="btn-ghost-cyan min-h-[50px]">
+              <Stethoscope className="h-5 w-5" aria-hidden />
+              Doctor Login
+            </Link>
           </div>
           <ul className="mt-8 space-y-2.5 text-sm text-portal-pale-2">
             <li className="flex items-start gap-2">

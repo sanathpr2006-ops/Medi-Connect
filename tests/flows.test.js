@@ -15,7 +15,7 @@ describe('local data flows (seeded demo store)', () => {
         expect(bookable.every((d) => d.isAvailable && d.isActive)).toBe(true);
     });
     it('booking creates a PENDING appointment and a PENDING payment for the fee', async () => {
-        const patient = await service.login('patient@mediconnect.demo', 'Patient@123');
+        const patient = await service.login('patient@mediconnect.demo', 'Patient@9480');
         const [doctor] = await service.listDoctors({ activeOnly: true });
         const { appointment, payment } = await service.bookAppointment({
             patientId: patient.id,
@@ -31,7 +31,7 @@ describe('local data flows (seeded demo store)', () => {
         expect(payment.appointmentId).toBe(appointment.appointmentId);
     });
     it('duplicate slot booking is rejected; cancelled slot can be rebooked', async () => {
-        const patient = await service.login('patient@mediconnect.demo', 'Patient@123');
+        const patient = await service.login('patient@mediconnect.demo', 'Patient@9480');
         const [doctor] = await service.listDoctors({ activeOnly: true });
         const date = addDaysISO(todayISO(), 4);
         const { appointment } = await service.bookAppointment({
@@ -59,7 +59,7 @@ describe('local data flows (seeded demo store)', () => {
         expect(rebooked.appointment.status).toBe('PENDING');
     });
     it('past-date booking is rejected', async () => {
-        const patient = await service.login('patient@mediconnect.demo', 'Patient@123');
+        const patient = await service.login('patient@mediconnect.demo', 'Patient@9480');
         const [doctor] = await service.listDoctors({ activeOnly: true });
         await expect(service.bookAppointment({
             patientId: patient.id,
@@ -70,7 +70,7 @@ describe('local data flows (seeded demo store)', () => {
         })).rejects.toThrow(/past/);
     });
     it('doctor confirms then completes; invalid transitions are rejected', async () => {
-        const doctorProfile = await service.login('doctor@mediconnect.demo', 'Doctor@123');
+        const doctorProfile = await service.login('doctor@mediconnect.demo', 'Doctor@9480');
         const doctor = await service.getDoctorByUserId(doctorProfile.id);
         const pending = (await service.listAppointments({ doctorId: doctor.doctorId })).find((a) => a.status === 'PENDING');
         expect(pending).toBeTruthy();
@@ -81,7 +81,7 @@ describe('local data flows (seeded demo store)', () => {
         await expect(service.updateAppointmentStatus(pending.appointmentId, 'CANCELLED')).rejects.toThrow(/cannot become/);
     });
     it('doctor creates a medical record the patient can read', async () => {
-        const doctorProfile = await service.login('doctor@mediconnect.demo', 'Doctor@123');
+        const doctorProfile = await service.login('doctor@mediconnect.demo', 'Doctor@9480');
         const doctor = await service.getDoctorByUserId(doctorProfile.id);
         const patients = await service.patientsForDoctor(doctor.doctorId);
         expect(patients.length).toBeGreaterThan(0);
@@ -98,7 +98,7 @@ describe('local data flows (seeded demo store)', () => {
         expect(patientRecords.some((r) => r.recordId === record.recordId)).toBe(true);
     });
     it('donor directory hides phone without consent; admin sees it', async () => {
-        await service.login('patient@mediconnect.demo', 'Patient@123');
+        await service.login('patient@mediconnect.demo', 'Patient@9480');
         const directory = await service.listDonors();
         const hidden = directory.find((d) => !d.contactConsent);
         expect(hidden).toBeTruthy();
@@ -106,12 +106,12 @@ describe('local data flows (seeded demo store)', () => {
         const consented = directory.find((d) => d.contactConsent);
         expect(consented.phone).toBeTruthy();
         await service.logout();
-        await service.login('admin@mediconnect.demo', 'Admin@123');
+        await service.login('admin@mediconnect.demo', 'Admin@9480');
         const adminList = await service.listDonorsAdmin();
         expect(adminList.every((d) => d.phone)).toBe(true);
     });
     it('donor registration, update, duplicate guard, and removal', async () => {
-        const patient = await service.login('patient@mediconnect.demo', 'Patient@123');
+        const patient = await service.login('patient@mediconnect.demo', 'Patient@9480');
         const donor = await service.saveDonor(patient.id, {
             donorName: 'Rahul Verma',
             bloodGroup: 'B-',
@@ -135,7 +135,7 @@ describe('local data flows (seeded demo store)', () => {
         expect(await service.getOwnDonor(patient.id)).toBeNull();
     });
     it('admin payment record update changes revenue (PAID only)', async () => {
-        await service.login('admin@mediconnect.demo', 'Admin@123');
+        await service.login('admin@mediconnect.demo', 'Admin@9480');
         const before = computeRevenue(await service.listPayments());
         const pending = (await service.listPayments({ status: 'PENDING' }))[0];
         expect(pending).toBeTruthy();
@@ -149,7 +149,7 @@ describe('local data flows (seeded demo store)', () => {
         expect(after.pending).toBe(before.pending - pending.amount);
     });
     it('admin creates a doctor with login; doctor signs in with same credentials', async () => {
-        await service.login('admin@mediconnect.demo', 'Admin@123');
+        await service.login('admin@mediconnect.demo', 'Admin@9480');
         const { doctor } = await service.adminCreateDoctor({
             fullName: 'Dr. Added By Admin',
             email: 'added.doctor@example.com',
@@ -168,7 +168,7 @@ describe('local data flows (seeded demo store)', () => {
         expect((await service.getDoctorByUserId(profile.id))?.doctorId).toBe(doctor.doctorId);
     });
     it('settings round-trip including slot times', async () => {
-        await service.login('admin@mediconnect.demo', 'Admin@123');
+        await service.login('admin@mediconnect.demo', 'Admin@9480');
         const settings = await service.getSettings();
         expect(settings.slotTimes.length).toBeGreaterThan(0);
         await service.updateSettings({ contactEmail: 'care@mediconnect.example' });

@@ -49,7 +49,7 @@ describe('local auth — register, then sign in with same email + password', () 
         expect((await reloaded.getSessionProfile())?.email).toBe('returning@gmail.com');
     });
     it('session persists across service instances without re-login', async () => {
-        await service.login('patient@mediconnect.demo', 'Patient@123');
+        await service.login('patient@mediconnect.demo', 'Patient@9480');
         const reloaded = new LocalDataService();
         expect((await reloaded.getSessionProfile())?.email).toBe('patient@mediconnect.demo');
     });
@@ -102,15 +102,15 @@ describe('local auth — register, then sign in with same email + password', () 
         });
         const raw = localStorage.getItem('mediconnect.local.v1') ?? '';
         expect(raw).not.toContain('TopSecret99');
-        expect(raw).not.toContain('Admin@123');
-        expect(raw).not.toContain('Patient@123');
+        expect(raw).not.toContain('Admin@9480');
+        expect(raw).not.toContain('Patient@9480');
     });
     it('demo accounts sign in with their documented passwords and roles', async () => {
-        expect((await service.login('admin@mediconnect.demo', 'Admin@123')).role).toBe('ADMIN');
+        expect((await service.login('admin@mediconnect.demo', 'Admin@9480')).role).toBe('ADMIN');
         await service.logout();
-        expect((await service.login('doctor@mediconnect.demo', 'Doctor@123')).role).toBe('DOCTOR');
+        expect((await service.login('doctor@mediconnect.demo', 'Doctor@9480')).role).toBe('DOCTOR');
         await service.logout();
-        expect((await service.login('patient@mediconnect.demo', 'Patient@123')).role).toBe('PATIENT');
+        expect((await service.login('patient@mediconnect.demo', 'Patient@9480')).role).toBe('PATIENT');
     });
     it('doctor registration creates a linked doctor profile', async () => {
         const { profile } = await service.register({
@@ -133,12 +133,12 @@ describe('local auth — register, then sign in with same email + password', () 
         expect(bookable.some((d) => d.doctorId === doctor?.doctorId)).toBe(true);
     });
     it('deactivated accounts cannot sign in and lose their session', async () => {
-        const patient = await service.login('patient@mediconnect.demo', 'Patient@123');
+        const patient = await service.login('patient@mediconnect.demo', 'Patient@9480');
         await service.logout();
-        await service.login('admin@mediconnect.demo', 'Admin@123');
+        await service.login('admin@mediconnect.demo', 'Admin@9480');
         await service.adminUpdateProfile(patient.id, { isActive: false });
         await service.logout();
-        await expect(service.login('patient@mediconnect.demo', 'Patient@123')).rejects.toThrow(/deactivated/);
+        await expect(service.login('patient@mediconnect.demo', 'Patient@9480')).rejects.toThrow(/deactivated/);
     });
     it('forgot password in demo mode explains itself honestly', async () => {
         const message = await service.requestPasswordReset('patient@mediconnect.demo');

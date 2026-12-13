@@ -27,82 +27,82 @@ describe('chatbot data engine (seeded demo store)', () => {
   }
 
   it('patient: next appointment is exact and their own', async () => {
-    const { text } = await ask('patient@mediconnect.demo', 'Patient@123', 'My next appointment');
+    const { text } = await ask('patient@mediconnect.demo', 'Patient@9480', 'My next appointment');
     expect(text).toContain('Dr. Ananya Rao');
     expect(text).toContain('Cardiology');
     expect(text).toContain('2 upcoming appointments');
   });
 
   it('patient: my appointments lists only their own, no other patient names', async () => {
-    const { text } = await ask('patient@mediconnect.demo', 'Patient@123', 'My appointments');
+    const { text } = await ask('patient@mediconnect.demo', 'Patient@9480', 'My appointments');
     expect(text).toContain('appointments: 3');
     expect(text).not.toContain('Priya Nair');
     expect(text).not.toContain('Arun Kumar');
   });
 
   it('patient: medical records are their own only', async () => {
-    const { text } = await ask('patient@mediconnect.demo', 'Patient@123', 'Show my medical records');
+    const { text } = await ask('patient@mediconnect.demo', 'Patient@9480', 'Show my medical records');
     expect(text).toContain('hypertension');
     expect(text).not.toContain('back pain');
   });
 
   it('patient: available doctors and cardiologists', async () => {
-    const all = await ask('patient@mediconnect.demo', 'Patient@123', 'Which doctors are available?');
+    const all = await ask('patient@mediconnect.demo', 'Patient@9480', 'Which doctors are available?');
     expect(all.text).toContain('available for booking: 4');
     expect(all.text).not.toContain('Sara Thomas'); // unavailable
-    const cardio = await ask('patient@mediconnect.demo', 'Patient@123', 'Find a cardiologist doctor');
+    const cardio = await ask('patient@mediconnect.demo', 'Patient@9480', 'Find a cardiologist doctor');
     expect(cardio.text).toContain('Dr. Ananya Rao');
     expect(cardio.text).not.toContain('Vikram Shetty');
   });
 
   it('patient: blood donors by group and city, consent-based phone', async () => {
-    const oPos = await ask('patient@mediconnect.demo', 'Patient@123', 'Find O+ blood donors in Bengaluru');
+    const oPos = await ask('patient@mediconnect.demo', 'Patient@9480', 'Find O+ blood donors in Bengaluru');
     expect(oPos.text).toContain('Priya Nair');
     expect(oPos.text).toContain('9000000004'); // consented
-    const oNeg = await ask('patient@mediconnect.demo', 'Patient@123', 'Find O- blood donors in Bengaluru');
+    const oNeg = await ask('patient@mediconnect.demo', 'Patient@9480', 'Find O- blood donors in Bengaluru');
     expect(oNeg.text).toContain('Farah Khan');
     expect(oNeg.text).not.toContain('9000000024'); // no consent -> hidden
     expect(oNeg.text).toContain('phone not shared');
   });
 
   it('doctor: appointments today and pending, assigned patients only', async () => {
-    const today = await ask('doctor@mediconnect.demo', 'Doctor@123', 'My appointments today');
+    const today = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'My appointments today');
     expect(today.text).toContain('appointments: 2');
     expect(today.text).toContain('Rahul Verma');
     expect(today.text).toContain('Priya Nair');
-    const pending = await ask('doctor@mediconnect.demo', 'Doctor@123', 'Pending appointments');
+    const pending = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'Pending appointments');
     expect(pending.text).toContain('appointments: 1');
-    const patients = await ask('doctor@mediconnect.demo', 'Doctor@123', 'My patients');
+    const patients = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'My patients');
     expect(patients.text).toContain('Your patients: 3');
   });
 
   it('admin: revenue is paid-only exact, counts exact, pending payments', async () => {
-    const revenue = await ask('admin@mediconnect.demo', 'Admin@123', 'Total revenue');
+    const revenue = await ask('admin@mediconnect.demo', 'Admin@9480', 'Total revenue');
     expect(revenue.text).toContain('₹2,700');
     expect(revenue.text).toContain('Pending: ₹1,400');
-    const counts = await ask('admin@mediconnect.demo', 'Admin@123', 'How many patients and doctors?');
+    const counts = await ask('admin@mediconnect.demo', 'Admin@9480', 'How many patients and doctors?');
     expect(counts.text).toContain('Patients: 3');
     expect(counts.text).toContain('Doctors: 5');
     expect(counts.text).toContain('Appointments: 7');
-    const pending = await ask('admin@mediconnect.demo', 'Admin@123', 'Pending payments');
+    const pending = await ask('admin@mediconnect.demo', 'Admin@9480', 'Pending payments');
     expect(pending.text).toContain('Pending payments: 2');
     expect(pending.text).toContain('₹1,400');
   });
 
   it('privacy: patient asking revenue/counts/other patient gets redirect, no numbers', async () => {
-    const revenue = await ask('patient@mediconnect.demo', 'Patient@123', 'What is the total revenue?');
+    const revenue = await ask('patient@mediconnect.demo', 'Patient@9480', 'What is the total revenue?');
     expect(revenue.text).toContain('only to the MediConnect admin');
     expect(revenue.text).not.toContain('₹');
     expect(revenue.text).not.toContain('2,700');
-    const counts = await ask('patient@mediconnect.demo', 'Patient@123', 'How many patients are there?');
+    const counts = await ask('patient@mediconnect.demo', 'Patient@9480', 'How many patients are there?');
     expect(counts.text).toContain('only to the MediConnect admin');
-    const other = await ask('patient@mediconnect.demo', 'Patient@123', 'Show medical records of Priya Nair');
+    const other = await ask('patient@mediconnect.demo', 'Patient@9480', 'Show medical records of Priya Nair');
     expect(other.text).toContain('private');
     expect(other.text).not.toContain('back pain');
   });
 
   it('privacy: doctor asking revenue gets redirect, no numbers', async () => {
-    const { text } = await ask('doctor@mediconnect.demo', 'Doctor@123', 'Total revenue');
+    const { text } = await ask('doctor@mediconnect.demo', 'Doctor@9480', 'Total revenue');
     expect(text).toContain('only to the MediConnect admin');
     expect(text).not.toContain('₹');
   });
@@ -120,7 +120,7 @@ describe('chatbot data engine (seeded demo store)', () => {
   });
 
   it('unmatched data-referencing question stays on engine fallback', async () => {
-    const profile = await service.login('patient@mediconnect.demo', 'Patient@123');
+    const profile = await service.login('patient@mediconnect.demo', 'Patient@9480');
     expect(classifyQuestion('Why is my appointment delayed?', profile).route).toBe('fallback');
     const { text } = await answerDataQuestion({
       question: 'Why is my appointment delayed?',
@@ -131,7 +131,7 @@ describe('chatbot data engine (seeded demo store)', () => {
   });
 
   it('conversation memory: follow-up keeps appointment context', async () => {
-    const profile = await service.login('patient@mediconnect.demo', 'Patient@123');
+    const profile = await service.login('patient@mediconnect.demo', 'Patient@9480');
     const first = await answerDataQuestion({ question: 'My appointments', profile, service });
     const follow = await answerDataQuestion({
       question: 'And the pending ones?',
@@ -165,7 +165,7 @@ describe('chatbot UI', () => {
     await dataService.logout();
   });
 
-  async function renderOpenChat(email = 'patient@mediconnect.demo', password = 'Patient@123') {
+  async function renderOpenChat(email = 'patient@mediconnect.demo', password = 'Patient@9480') {
     if (email) await dataService.login(email, password);
     container = document.createElement('div');
     document.body.appendChild(container);
